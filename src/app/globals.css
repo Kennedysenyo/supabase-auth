@@ -5,6 +5,7 @@
   --text-secondary: #636364;
   --mute: #c4c4c4;
   --primary: #ea454c;
+  --secondary: #e4696f;
   --primary-hover: #ec4e56;
   --white: #ffffff;
   --black: #000;
@@ -17,6 +18,7 @@
   --text-secondary: #636364;
   --mute: #5e5c5c;
   --primary: #ec4e56;
+  --secondary: #ee757b;
   --primary-hover: #ea454c;
   --white: #ffffff;
   --black: #000;
@@ -72,5 +74,5 @@ textarea {
   outline: none;
 }
 
-main {
-}
+/* main {
+} */

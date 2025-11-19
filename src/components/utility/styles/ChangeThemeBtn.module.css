@@ -2,6 +2,7 @@
   padding: 0.35em 0.4em;
   border-radius: 20px;
   border: 0.5px solid var(--foreground);
+  background-color: var(--secondary);
 
   position: absolute;
   bottom: 20px;

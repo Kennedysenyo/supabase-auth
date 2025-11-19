@@ -1,6 +1,6 @@
 .page {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   height: 100vh;
   overflow: hidden;
 }
@@ -9,6 +9,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 1.5rem;
 }
 
 .formDiv > div {
@@ -119,8 +120,18 @@ input[type="password"]::placeholder {
 .imgDiv {
   overflow: hidden;
   object-fit: cover;
+  display: none;
 }
 
 .imgDiv img {
   height: 100%;
+}
+
+@media screen and (min-width: 1500px) {
+  .page {
+    grid-template-columns: 1fr 1fr;
+  }
+  .imgDiv {
+    display: block;
+  }
 }
