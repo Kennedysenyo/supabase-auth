@@ -19,7 +19,7 @@ export default function Page() {
                 name="email"
                 pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$
 "
-                title=""
+                title="Please enter a valid email address"
                 autoComplete="false"
                 placeholder="Enter your email"
               />
@@ -27,13 +27,7 @@ export default function Page() {
             <label>
               Password
               <br />
-              <input
-                type="password"
-                name="password"
-                pattern=""
-                title=""
-                placeholder="********"
-              />
+              <input type="password" name="password" placeholder="********" />
             </label>
             <div>
               <label>

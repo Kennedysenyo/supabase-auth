@@ -81,7 +81,6 @@ input[type="password"]::placeholder {
 .formDiv form div label input {
   width: 30px;
   margin: auto 2px auto -6px;
-  /* display: none; */
 }
 
 .formDiv form button {
