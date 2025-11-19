@@ -9,7 +9,7 @@ export const ChangeThemeBtn = () => {
   return (
     <button onClick={themeToggle} className={`${styles.button} `}>
       {theme === "dark" ? (
-        <BiSun className={styles.dark} />
+        <BiSun className={styles.light} />
       ) : (
         <BiMoon className={styles.light} />
       )}

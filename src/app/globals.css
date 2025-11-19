@@ -5,6 +5,7 @@
   --text-secondary: #636364;
   --mute: #c4c4c4;
   --primary: #ea454c;
+  --primary-hover: #ec4e56;
   --white: #ffffff;
   --black: #000;
 }
@@ -14,8 +15,9 @@
   --foreground: #f8f8f8;
   --text-primary: #c4c4c4;
   --text-secondary: #636364;
-  --mute: #181818;
-  --primary: #ea454c;
+  --mute: #5e5c5c;
+  --primary: #ec4e56;
+  --primary-hover: #ea454c;
   --white: #ffffff;
   --black: #000;
 }
@@ -32,9 +34,9 @@ body {
   background-color: var(--background);
   color: var(--text-primary);
 
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
+  /* display: flex;
+  flex-direction: column; */
+  height: 100vh;
   position: relative;
 }
 
@@ -50,6 +52,10 @@ button {
   background-color: transparent;
 }
 
+a {
+  text-decoration: none;
+  color: inherit;
+}
 img,
 svg,
 video {
@@ -67,5 +73,4 @@ textarea {
 }
 
 main {
-  flex: 1;
 }
