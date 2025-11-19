@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/providers/ThemeProvider";
+import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn";
 
 export const metadata: Metadata = {
   title: "Supabase Auth",
@@ -18,8 +20,39 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={poppins.className}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <style>
+          {`
+            html {
+            visibility: hidden
+            }
+            `}
+        </style>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const theme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', theme);
+              })();
+            `,
+          }}
+        />
+        <style>
+          {`
+            html {
+            visibility: visible
+            }
+            `}
+        </style>
+      </head>
+      <ThemeProvider>
+        <body className={poppins.className}>
+          <main>{children}</main>
+          <ChangeThemeBtn />
+        </body>
+      </ThemeProvider>
     </html>
   );
 }
