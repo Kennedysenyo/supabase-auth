@@ -1,1 +1,33 @@
+:root {
+  --background: #f8f8f8;
+  --foreground: #030303;
+  --text-primary: #181818;
+  --text-secondary: #636364;
+  --mute: #c4c4c4;
+  --primary: #ea454c;
+  --white: #ffffff;
+  --black: #000;
+}
 
+[data-theme="dark"] {
+  --background: #030303;
+  --foreground: #f8f8f8;
+  --text-primary: #c4c4c4;
+  --text-secondary: #636364;
+  --mute: #181818;
+  --primary: #ea454c;
+  --white: #ffffff;
+  --black: #000;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  color: var(--foreground);
+}
