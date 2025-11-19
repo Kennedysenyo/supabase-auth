@@ -47,11 +47,17 @@
 .formDiv input {
   margin-top: 7px;
   background-color: transparent;
-  border: 2px solid var(--mute);
+  outline: 2px solid var(--mute);
   padding: 0.9em;
   border-radius: 10px;
   width: 100%;
   font-size: 1rem;
+  transition: 0.2s;
+}
+
+.formDiv input:focus {
+  outline-color: var(--secondary);
+  outline-width: 3px;
 }
 
 input[type="password"]::placeholder {
