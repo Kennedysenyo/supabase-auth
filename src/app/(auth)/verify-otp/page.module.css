@@ -1,0 +1,87 @@
+.page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.formDiv {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1.5rem;
+  border-radius: 10px;
+}
+
+.formDiv h1 {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 3rem;
+  color: var(--foreground);
+}
+
+.formDiv p {
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+}
+
+.formDiv form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formDiv form input {
+  margin-top: 7px;
+  background-color: transparent;
+  outline: 2px solid var(--mute);
+  padding: 0.4em;
+  border-radius: 10px;
+  width: 100%;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.formDiv input:focus {
+  outline-color: var(--secondary);
+  outline-width: 3px;
+}
+
+input::placeholder {
+  font-size: 1.4rem;
+  margin-top: -50px;
+}
+
+.formDiv form div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.formDiv form div button {
+  color: var(--text-primary);
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.formDiv form div button:hover {
+  color: var(--secondary);
+}
+
+.formDiv form > button {
+  padding: 0.7em;
+  border-radius: 10px;
+  font-size: 1.4rem;
+  cursor: pointer;
+
+  background-color: var(--primary);
+  color: var(--background);
+  transform: background-color 0.3s ease;
+}
+
+.formDiv form > button {
+  background-color: var(--primary-hover);
+}
