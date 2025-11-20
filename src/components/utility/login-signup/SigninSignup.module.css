@@ -24,11 +24,9 @@
   text-transform: uppercase;
   font-size: 3rem;
   letter-spacing: 2px;
-  /* text-align: center; */
 }
 
 .formDiv > div p {
-  /* text-align: center; */
   color: var(--text-secondary);
   margin-bottom: 3rem;
 }
@@ -37,6 +35,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .formDiv label {
@@ -97,28 +96,30 @@ input[type="password"]::placeholder {
   border-radius: 10px;
   font-size: 1.4rem;
   cursor: pointer;
-}
 
-.formDiv form button:nth-of-type(1) {
   background-color: var(--primary);
   color: var(--background);
   transform: background-color 0.3s ease;
 }
-
-.formDiv form button:nth-of-type(1):hover {
+.formDiv form button:hover {
   background-color: var(--primary-hover);
 }
 
-.formDiv form button:nth-of-type(2) {
+.formDiv > div > button {
+  padding: 0.7em;
+  border-radius: 10px;
+  font-size: 1.4rem;
+  cursor: pointer;
+
   border: 1px solid var(--mute);
   color: var(--foreground);
   display: flex;
   align-items: center;
   padding: 0.2em;
   justify-content: center;
+  margin-bottom: 1rem;
 }
-
-.formDiv form button:nth-of-type(2) .googleIcon {
+.formDiv > div > button .googleIcon {
   width: 60px;
 }
 
@@ -129,6 +130,10 @@ input[type="password"]::placeholder {
 
 .formDiv small a {
   color: var(--primary);
+}
+
+.formDiv .inputError {
+  outline-color: var(--destructive);
 }
 
 .imgDiv {

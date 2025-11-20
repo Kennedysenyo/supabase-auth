@@ -1,6 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import styles from "./SigninSignup.module.css";
 import { FcGoogle } from "react-icons/fc";
+import { useActionState } from "react";
+import { validateSigninSignup } from "@/actions/auth/form-validations";
+import { SigninSignupReturnType } from "@/types/auth-types";
+import { Loader } from "../Loader";
 
 interface Props {
   title: string;
@@ -9,6 +15,15 @@ interface Props {
 }
 
 export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
+  const initialState: SigninSignupReturnType = {
+    errors: {},
+    success: false,
+    errorMessage: null,
+  };
+  const [state, formAction, isPending] = useActionState(
+    validateSigninSignup.bind(null, isLogin),
+    initialState
+  );
   return (
     <div className={styles.page}>
       {!isLogin && (
@@ -21,24 +36,28 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
           <h1>{title}</h1>
           <p>{subtitle}</p>
 
-          <form>
+          <form action={formAction}>
             <label>
               Email
               <br />
               <input
                 type="email"
                 name="email"
-                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$
-"
                 title="Please enter a valid email address"
-                autoComplete="false"
+                autoComplete="off"
                 placeholder="Enter your email"
+                className={!!state.errors.email ? styles.inputError : ""}
               />
             </label>
             <label>
               Password
               <br />
-              <input type="password" name="password" placeholder="********" />
+              <input
+                type="password"
+                name="password"
+                placeholder="********"
+                className={!!state.errors.password ? styles.inputError : ""}
+              />
             </label>
             {!isLogin && (
               <label>
@@ -48,6 +67,9 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
                   type="password"
                   name="cnfrm-password"
                   placeholder="********"
+                  className={
+                    !!state.errors.cnfrmPassword ? styles.inputError : ""
+                  }
                 />
               </label>
             )}
@@ -60,23 +82,30 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
                 <Link href="/forgot-password">Forgot password</Link>
               </div>
             )}
-            <button>{isLogin ? "Sign in" : "Sign up"}</button>
             <button>
-              <FcGoogle size={47} className={styles.googleIcon} />
-              {isLogin ? "Sign in with Google" : "Sign up with Google"}
-            </button>
-
-            <small>
-              {isLogin
-                ? "Don't have an account yet?"
-                : "Already have and account?"}{" "}
-              {isLogin ? (
-                <Link href="/signup">Sign up for free!</Link>
+              {isPending ? (
+                <Loader size={27} />
+              ) : isLogin ? (
+                "Sign in"
               ) : (
-                <Link href="/login">Sign in to your account!</Link>
+                "Sign up"
               )}
-            </small>
+            </button>
           </form>
+          <button>
+            <FcGoogle size={47} className={styles.googleIcon} />
+            {isLogin ? "Sign in with Google" : "Sign up with Google"}
+          </button>
+          <small>
+            {isLogin
+              ? "Don't have an account yet?"
+              : "Already have and account?"}{" "}
+            {isLogin ? (
+              <Link href="/signup">Sign up for free!</Link>
+            ) : (
+              <Link href="/login">Sign in to your account!</Link>
+            )}
+          </small>
         </div>
       </div>
       {isLogin && (

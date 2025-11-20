@@ -9,6 +9,7 @@
   --primary-hover: #ec4e56;
   --white: #ffffff;
   --black: #000;
+  --destructive: #f81313;
 }
 
 [data-theme="dark"] {
@@ -22,6 +23,7 @@
   --primary-hover: #ea454c;
   --white: #ffffff;
   --black: #000;
+  --destructive: #e71616;
 }
 
 *,
