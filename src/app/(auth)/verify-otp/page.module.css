@@ -3,13 +3,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  background-image: url("/img/otp.png");
+  background-position: top left;
+  background-repeat: no-repeat;
+  background-size: 40%;
 }
 
 .formDiv {
   width: 100%;
-  max-width: 480px;
-  padding: 2rem 1.5rem;
+  max-width: 500px;
+  padding: 2rem 0.5rem;
   border-radius: 10px;
+  background-color: var(--background);
 }
 
 .formDiv h1 {
