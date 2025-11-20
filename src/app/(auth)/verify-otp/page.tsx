@@ -13,7 +13,7 @@ export default function VerifyOTPPage() {
             name="otp"
             inputMode="numeric"
             pattern="[0-9]*"
-            placeholder="******"
+            placeholder="Enter 6-digit code"
             maxLength={6}
             autoComplete="one-time-code"
           />
