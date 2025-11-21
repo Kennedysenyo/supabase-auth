@@ -5,6 +5,8 @@ import {
   SigninSignupReturnType,
 } from "@/types/auth-types";
 import { isCorrectFormat } from "@/utils/isCorrectFormat";
+import { generateOTPCode } from "./otp";
+import { signIn } from "./signin";
 
 export const validateSigninSignup = async (
   isLogin: boolean,
@@ -33,15 +35,35 @@ export const validateSigninSignup = async (
   }
 
   if (!isLogin) {
-    errors.cnfrmPassword =
-      password === cnfrmPassword ? undefined : "Passwords don't match!";
+    if (password !== cnfrmPassword) {
+      errors.cnfrmPassword = "Passwords don't match!";
+    }
   }
 
   if (Object.keys(errors).length > 0) {
+    console.log("Triggerd");
+    console.log(Object.entries(errors));
     return { errors, success: false, errorMessage: null };
   }
 
-  // const errorMessage = sendOTPCode(email, "signup");
+  if (!isLogin) {
+    console.log(email);
+    console.log(password);
+    console.log(cnfrmPassword);
+  }
+
+  console.log("This is working---");
+  console.log(errors);
+
+  const errorMessage = isLogin
+    ? await signIn(email, password)
+    : await generateOTPCode(email, password);
+
+  if (errorMessage) {
+    return { errors: {}, success: false, errorMessage };
+  }
+
+  console.log("Succesfull");
 
   return { errors: {}, success: true, errorMessage: null };
 };

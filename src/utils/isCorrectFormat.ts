@@ -1,7 +1,6 @@
 export const isCorrectFormat = (type: "email" | "password", input: string) => {
   const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const passwordRegex: RegExp =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+  const passwordRegex: RegExp = /^.{8,}$/;
 
   if (type === "email") {
     return emailRegex.test(input);

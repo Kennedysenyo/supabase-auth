@@ -3,7 +3,7 @@
 import Link from "next/link";
 import styles from "./SigninSignup.module.css";
 import { FcGoogle } from "react-icons/fc";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { validateSigninSignup } from "@/actions/auth/form-validations";
 import { SigninSignupReturnType } from "@/types/auth-types";
 import { Loader } from "../Loader";
@@ -24,6 +24,10 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
     validateSigninSignup.bind(null, isLogin),
     initialState
   );
+
+  useEffect(() => {
+    console.log(state.errors);
+  }, [state]);
   return (
     <div className={styles.page}>
       {!isLogin && (
@@ -35,6 +39,10 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
         <div>
           <h1>{title}</h1>
           <p>{subtitle}</p>
+
+          <div className={styles.errorMessage}>
+            {!!state.errorMessage && `${state.errorMessage}`}
+          </div>
 
           <form action={formAction}>
             <label>

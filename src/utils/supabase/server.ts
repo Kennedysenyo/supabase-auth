@@ -1,9 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
+import { createClient as createNewClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
 export async function createClient() {
   const cookieStore = await cookies();
-
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
@@ -17,13 +17,33 @@ export async function createClient() {
             cookiesToSet.forEach(({ name, value }) =>
               cookieStore.set(name, value)
             );
-          } catch {
-            // The `setAll` method was called from a Server Component.
-            // This can be ignored if you have middleware refreshing
-            // user sessions.
-          }
+          } catch {}
         },
       },
     }
   );
 }
+
+export const getUser = async () => {
+  try {
+    const { auth } = await createClient();
+    const { data, error } = await auth.getUser();
+    if (error || !data) {
+      throw error;
+    }
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    } else {
+      console.error(error as string);
+    }
+    return null;
+  }
+};
+
+export const createAdminClient = async () => {
+  return createNewClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_SECRET_KEY!
+  );
+};

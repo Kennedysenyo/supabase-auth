@@ -28,7 +28,14 @@
 
 .formDiv > div p {
   color: var(--text-secondary);
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
+}
+
+.formDiv > div > .errorMessage {
+  color: var(--destructive);
+  text-align: center;
+  height: 1rem;
+  margin-bottom: 1rem;
 }
 
 .formDiv > div form {
