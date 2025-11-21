@@ -17,7 +17,7 @@ export const validateSigninSignup = async (
   const password = (formData.get("password") as string).trim();
 
   const cnfrmPassword = !isLogin
-    ? (formData.get("cnfrm-password") as string).trim()
+    ? (formData.get("cnfrmPassword") as string).trim()
     : undefined;
 
   const errors: SigninSignupFormErrors = {};
@@ -46,15 +46,6 @@ export const validateSigninSignup = async (
     return { errors, success: false, errorMessage: null };
   }
 
-  if (!isLogin) {
-    console.log(email);
-    console.log(password);
-    console.log(cnfrmPassword);
-  }
-
-  console.log("This is working---");
-  console.log(errors);
-
   const errorMessage = isLogin
     ? await signIn(email, password)
     : await generateOTPCode(email, password);
@@ -62,8 +53,6 @@ export const validateSigninSignup = async (
   if (errorMessage) {
     return { errors: {}, success: false, errorMessage };
   }
-
-  console.log("Succesfull");
 
   return { errors: {}, success: true, errorMessage: null };
 };

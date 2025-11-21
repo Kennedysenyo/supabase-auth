@@ -3,10 +3,11 @@
 import Link from "next/link";
 import styles from "./SigninSignup.module.css";
 import { FcGoogle } from "react-icons/fc";
-import { useActionState, useEffect } from "react";
+import { ChangeEvent, useActionState, useEffect, useState } from "react";
 import { validateSigninSignup } from "@/actions/auth/form-validations";
 import { SigninSignupReturnType } from "@/types/auth-types";
 import { Loader } from "../Loader";
+import { useRouter } from "next/navigation";
 
 interface Props {
   title: string;
@@ -14,20 +15,50 @@ interface Props {
   isLogin: boolean;
 }
 
+interface FormFieldsType {
+  email: string;
+  password: string;
+  cnfrmPassword: string;
+}
+
 export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
+  const [formFields, setFormFields] = useState<FormFieldsType>({
+    email: "",
+    password: "",
+    cnfrmPassword: "",
+  });
+
+  const router = useRouter();
+
   const initialState: SigninSignupReturnType = {
     errors: {},
     success: false,
     errorMessage: null,
   };
+
+  const onChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormFields((prev) => ({ ...prev, [name]: value }));
+  };
+
   const [state, formAction, isPending] = useActionState(
     validateSigninSignup.bind(null, isLogin),
     initialState
   );
 
   useEffect(() => {
-    console.log(state.errors);
+    if (state.success) {
+      const nextRoute = isLogin ? "/" : "/verify-otp";
+      setFormFields({
+        email: "",
+        password: "",
+        cnfrmPassword: "",
+      });
+
+      router.push(nextRoute);
+    }
   }, [state]);
+
   return (
     <div className={styles.page}>
       {!isLogin && (
@@ -55,6 +86,8 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
                 autoComplete="off"
                 placeholder="Enter your email"
                 className={!!state.errors.email ? styles.inputError : ""}
+                value={formFields.email}
+                onChange={onChangeHandler}
               />
             </label>
             <label>
@@ -65,6 +98,8 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
                 name="password"
                 placeholder="********"
                 className={!!state.errors.password ? styles.inputError : ""}
+                value={formFields.password}
+                onChange={onChangeHandler}
               />
             </label>
             {!isLogin && (
@@ -73,11 +108,13 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
                 <br />
                 <input
                   type="password"
-                  name="cnfrm-password"
+                  name="cnfrmPassword"
                   placeholder="********"
                   className={
                     !!state.errors.cnfrmPassword ? styles.inputError : ""
                   }
+                  value={formFields.cnfrmPassword}
+                  onChange={onChangeHandler}
                 />
               </label>
             )}

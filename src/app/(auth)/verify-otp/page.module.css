@@ -3,10 +3,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-image: url("/img/otp.png");
-  background-position: top left;
+  background-image: url("/img/otpp.png");
+  background-position: top right;
   background-repeat: no-repeat;
-  background-size: 40%;
+  background-size: 45%;
 }
 
 .formDiv {
@@ -14,7 +14,7 @@
   max-width: 500px;
   padding: 2rem 0.5rem;
   border-radius: 10px;
-  /* border: 0.85px solid var(--mute); */
+  border: 0.85px solid var(--mute);
   background-color: var(--background);
 }
 
