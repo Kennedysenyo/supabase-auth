@@ -4,6 +4,10 @@
   animation: spin 0.7s linear infinite;
 }
 
+.loader.varient {
+  color: var(--foreground);
+}
+
 @keyframes spin {
   from {
     transform: rotate(0);

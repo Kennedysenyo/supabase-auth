@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useTransition } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import styles from "./VerifyOTP.module.css";
 import { OTPFormReturnType, OTPType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
@@ -15,6 +15,11 @@ interface Props {
 
 export default function VerifyOTP({ email, pass }: Props) {
   const isSignup: boolean = pass ? true : false;
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [resendOTPError, setResendOTPError] = useState<string | null>(null);
+  const [resendOTPResponse, setResendOTPResponse] = useState<string | null>(
+    null
+  );
 
   const initialState: OTPFormReturnType = {
     error: {},
@@ -31,7 +36,14 @@ export default function VerifyOTP({ email, pass }: Props) {
   const [pending, startTransition] = useTransition();
   const router = useRouter();
 
-  const handleResendOTP = () => {};
+  const handleResendOTP = () => {
+    try {
+      setIsLoading(true);
+    } catch (error) {
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (state.success) {
@@ -72,16 +84,20 @@ export default function VerifyOTP({ email, pass }: Props) {
           />
           <div>
             <span>Didn't get code?</span>
-            <span
-              className={`${styles.resendBtn} ${
-                isPending ? styles.isPending : ""
-              }`}
+            <div
+              className={styles.resendBtn}
+              style={{
+                pointerEvents: isLoading || isPending ? "none" : "unset",
+                marginRight: isLoading ? "20px" : "",
+              }}
               onClick={handleResendOTP}
             >
-              Resend
-            </span>
+              {isLoading ? <Loader size={20} varient={true} /> : "Resend"}
+            </div>
           </div>
-          <button style={{ pointerEvents: isPending ? "none" : "unset" }}>
+          <button
+            style={{ pointerEvents: isLoading || isPending ? "none" : "unset" }}
+          >
             {isPending ? <Loader size={27} /> : "Verify"}
           </button>
         </form>
