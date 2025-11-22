@@ -16,7 +16,7 @@ interface Props {
 export default function VerifyOTP({ email, pass }: Props) {
   const isSignup: boolean = pass ? true : false;
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [resendOTPError, setResendOTPError] = useState<string | null>(null);
+  const [resendOTPError, setResendOTPError] = useState<string>("");
   const [resendOTPResponse, setResendOTPResponse] = useState<string | null>(
     null
   );
@@ -36,10 +36,35 @@ export default function VerifyOTP({ email, pass }: Props) {
   const [pending, startTransition] = useTransition();
   const router = useRouter();
 
-  const handleResendOTP = () => {
+  const handleResendOTP = async () => {
     try {
       setIsLoading(true);
+      setResendOTPError("");
+      const response = await fetch("/api/resend-otp", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          type: verifiyType,
+          email,
+          password: pass ? pass : "",
+        }),
+      });
+
+      const data = await response.json();
+      if (response.status === 200) {
+        setResendOTPResponse(data.message);
+      } else {
+        throw new Error(data.message);
+      }
     } catch (error) {
+      if (error instanceof Error) {
+        setResendOTPError(error.message);
+      } else {
+        setResendOTPError(error as string);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -62,7 +87,13 @@ export default function VerifyOTP({ email, pass }: Props) {
     <div className={styles.page}>
       <div className={styles.formDiv}>
         <h1>Verify Your Email</h1>
-        <p>Please enter the verification code sent to your email</p>
+        <p>
+          {resendOTPError
+            ? resendOTPError
+            : resendOTPResponse
+            ? resendOTPResponse
+            : `Enter the OTP code sent to ${email}`}
+        </p>
         <div>
           {state.errorMessage && (
             <p className={styles.errorMessage}>{state.errorMessage}</p>

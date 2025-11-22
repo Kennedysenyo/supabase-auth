@@ -46,8 +46,6 @@ export const validateSigninSignupForm = async (
   }
 
   if (Object.keys(errors).length > 0) {
-    console.log("Triggerd");
-    console.log(Object.entries(errors));
     return { errors, success: false, errorMessage: null };
   }
 
