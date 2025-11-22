@@ -3,7 +3,7 @@
 import { OTPType } from "@/types/auth-types";
 import { caesarCrypt } from "@/utils/caesarCrypt";
 import { handleError } from "@/utils/error-handler";
-import { createAdminClient, createClient } from "@/utils/supabase/server";
+import { createAdminClient, createClient } from "@/lib/supabase/server";
 
 export const generateOTPCode = async (
   type: OTPType,

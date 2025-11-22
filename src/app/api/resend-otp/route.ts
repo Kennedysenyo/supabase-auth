@@ -2,11 +2,27 @@
 
 import { generateOTPCode } from "@/actions/auth/otp";
 import { isCorrectFormat } from "@/utils/isCorrectFormat";
+import { Ratelimit } from "@upstash/ratelimit";
 import { NextRequest, NextResponse } from "next/server";
+import { redis } from "@/lib/redis/redis";
+
+const limiter = new Ratelimit({
+  redis,
+  limiter: Ratelimit.fixedWindow(3, "60 m"),
+});
 
 export const POST = async (request: NextRequest) => {
   try {
     const { type, email, password } = await request.json();
+
+    const { success } = await limiter.limit(email);
+
+    if (!success) {
+      return NextResponse.json(
+        { message: "Too many requests" },
+        { status: 429 }
+      );
+    }
 
     if (!type && (type !== "recovery" || type !== "signup")) {
       return NextResponse.json(
