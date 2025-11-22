@@ -6,7 +6,6 @@ import { OTPFormReturnType, OTPType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader";
 import { useRouter } from "next/navigation";
-import { removeCookie } from "@/utils/removeCookie";
 
 interface Props {
   email: string;
@@ -16,10 +15,8 @@ interface Props {
 export default function VerifyOTP({ email, pass }: Props) {
   const isSignup: boolean = pass ? true : false;
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [resendOTPError, setResendOTPError] = useState<string>("");
-  const [resendOTPResponse, setResendOTPResponse] = useState<string | null>(
-    null
-  );
+  const [isFeedbackError, setIsFeedbackError] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState<string>("");
 
   const initialState: OTPFormReturnType = {
     error: {},
@@ -29,17 +26,17 @@ export default function VerifyOTP({ email, pass }: Props) {
 
   const verifiyType: OTPType = isSignup ? "signup" : "recovery";
 
+  const router = useRouter();
+
   const [state, formAction, isPending] = useActionState(
     validateOTPForm.bind(null, { email, type: verifiyType }),
     initialState
   );
-  const [pending, startTransition] = useTransition();
-  const router = useRouter();
 
   const handleResendOTP = async () => {
     try {
       setIsLoading(true);
-      setResendOTPError("");
+
       const response = await fetch("/api/resend-otp", {
         method: "POST",
         headers: {
@@ -54,16 +51,20 @@ export default function VerifyOTP({ email, pass }: Props) {
       });
 
       const data = await response.json();
+
       if (response.status === 200) {
-        setResendOTPResponse(data.message);
+        setIsFeedbackError(false);
+        setFeedback(data.message);
       } else {
         throw new Error(data.message);
       }
     } catch (error) {
       if (error instanceof Error) {
-        setResendOTPError(error.message);
+        setIsFeedbackError(true);
+        setFeedback(error.message);
       } else {
-        setResendOTPError(error as string);
+        setIsFeedbackError(true);
+        setFeedback(error as string);
       }
     } finally {
       setIsLoading(false);
@@ -71,15 +72,18 @@ export default function VerifyOTP({ email, pass }: Props) {
   };
 
   useEffect(() => {
+    console.log(state.errorMessage);
+    if (state.errorMessage) {
+      setIsFeedbackError(true);
+      setFeedback(state.errorMessage);
+    }
+  }, [state, state.errorMessage]);
+
+  useEffect(() => {
     if (state.success) {
       const nextRoute = pass ? "/" : "/set-new-password";
-      startTransition(async () => {
-        removeCookie("pass");
-        // removeCookie("email");
-      });
-      if (!pending) {
-        router.push(nextRoute);
-      }
+
+      router.push(nextRoute);
     }
   }, [state.success, router]);
 
@@ -87,17 +91,11 @@ export default function VerifyOTP({ email, pass }: Props) {
     <div className={styles.page}>
       <div className={styles.formDiv}>
         <h1>Verify Your Email</h1>
-        <p>
-          {resendOTPError
-            ? resendOTPError
-            : resendOTPResponse
-            ? resendOTPResponse
-            : `Enter the OTP code sent to ${email}`}
-        </p>
+        <p>Please enter the verification code sent to your email</p>
         <div>
-          {state.errorMessage && (
-            <p className={styles.errorMessage}>{state.errorMessage}</p>
-          )}
+          <p className={isFeedbackError ? styles.errorMessage : ""}>
+            {feedback ? feedback : `We've sent OTP code to (${email})`}
+          </p>
         </div>
 
         <form action={formAction}>
