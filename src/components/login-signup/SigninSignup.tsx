@@ -57,7 +57,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
 
       router.push(nextRoute);
     }
-  }, [state]);
+  }, [state.success, router]);
 
   return (
     <div className={styles.page}>

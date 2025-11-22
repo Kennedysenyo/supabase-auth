@@ -1,10 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useTransition } from "react";
 import styles from "./VerifyOTP.module.css";
 import { OTPFormReturnType, OTPType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader";
+import { useRouter } from "next/navigation";
+import { removeCookie } from "@/utils/removeCookie";
 
 interface Props {
   email: string;
@@ -21,10 +23,27 @@ export default function VerifyOTP({ email, pass }: Props) {
   };
 
   const verifiyType: OTPType = isSignup ? "signup" : "recovery";
+
   const [state, formAction, isPending] = useActionState(
     validateOTPForm.bind(null, { email, type: verifiyType }),
     initialState
   );
+  const [pending, startTransition] = useTransition();
+  const router = useRouter();
+
+  const handleResendOTP = () => {};
+
+  useEffect(() => {
+    if (state.success) {
+      const nextRoute = pass ? "/" : "/set-new-password";
+      startTransition(async () => {
+        removeCookie("pass");
+      });
+      if (!pending) {
+        router.push(nextRoute);
+      }
+    }
+  }, [state.success, router]);
 
   return (
     <div className={styles.page}>
@@ -56,11 +75,14 @@ export default function VerifyOTP({ email, pass }: Props) {
               className={`${styles.resendBtn} ${
                 isPending ? styles.isPending : ""
               }`}
+              onClick={handleResendOTP}
             >
               Resend
             </span>
           </div>
-          <button>{isPending ? <Loader size={27} /> : "Verify"}</button>
+          <button style={{ pointerEvents: isPending ? "none" : "unset" }}>
+            {isPending ? <Loader size={27} /> : "Verify"}
+          </button>
         </form>
       </div>
     </div>

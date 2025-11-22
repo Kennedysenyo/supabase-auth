@@ -53,9 +53,6 @@ export const verifyOTP = async (
       throw error;
     }
 
-    const cookieStore = await cookies();
-    if (cookieStore.has("email")) cookieStore.delete("email");
-
     return null;
   } catch (error) {
     return handleError(error);
