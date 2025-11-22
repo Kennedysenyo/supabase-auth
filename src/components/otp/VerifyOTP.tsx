@@ -4,7 +4,7 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 import styles from "./VerifyOTP.module.css";
 import { OTPFormReturnType, OTPType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
-import { Loader } from "../utility/Loader";
+import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 
 interface Props {

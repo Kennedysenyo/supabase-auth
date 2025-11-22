@@ -2,7 +2,7 @@
 
 import { useTheme } from "@/hooks/useTheme";
 import { BiMoon, BiSun } from "react-icons/bi";
-import styles from "./styles/ChangeThemeBtn.module.css";
+import styles from "./ChangeThemeBtn.module.css";
 
 export const ChangeThemeBtn = () => {
   const { theme, themeToggle } = useTheme();

@@ -6,7 +6,7 @@ import { FcGoogle } from "react-icons/fc";
 import { ChangeEvent, useActionState, useEffect, useState } from "react";
 import { validateSigninSignupForm } from "@/actions/auth/form-validations";
 import { SigninSignupReturnType } from "@/types/auth-types";
-import { Loader } from "../utility/Loader";
+import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 
 interface Props {

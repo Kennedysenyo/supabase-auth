@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
-import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn";
+import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn/ChangeThemeBtn";
 
 export const metadata: Metadata = {
   title: "Supabase Auth",

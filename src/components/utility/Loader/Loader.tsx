@@ -1,5 +1,5 @@
 import { LuLoaderCircle } from "react-icons/lu";
-import styles from "./styles/Loader.module.css";
+import styles from "./Loader.module.css";
 type Props = {
   size?: number;
   varient?: boolean;
