@@ -8,7 +8,7 @@ import { redis } from "@/lib/redis/redis";
 
 const limiter = new Ratelimit({
   redis,
-  limiter: Ratelimit.fixedWindow(3, "1 m"),
+  limiter: Ratelimit.fixedWindow(3, "60 m"),
 });
 
 export const POST = async (request: NextRequest) => {

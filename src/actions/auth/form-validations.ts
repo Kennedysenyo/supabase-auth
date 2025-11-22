@@ -68,13 +68,16 @@ export const validateSigninSignupForm = async (
     path: "/",
     maxAge: 15 * 60,
   });
-  cookieStore.set("pass", encryptedPassword, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "strict",
-    path: "/",
-    maxAge: 15 * 60,
-  });
+
+  if (!isLogin) {
+    cookieStore.set("pass", encryptedPassword, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      path: "/",
+      maxAge: 15 * 60,
+    });
+  }
 
   return { errors: {}, success: true, errorMessage: null };
 };
