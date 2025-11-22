@@ -24,4 +24,14 @@ export type OTPFormReturnType = {
   errorMessage: string | null;
 };
 
-export type OTPType = "recovery" | "signup";
+// Forgot Password Form
+
+export type ForgotPasswordErrors = {
+  email?: string;
+};
+
+export type ForgotPasswordFormResponseType = {
+  error: ForgotPasswordErrors;
+  success: boolean;
+  errorMessage: string | null;
+};

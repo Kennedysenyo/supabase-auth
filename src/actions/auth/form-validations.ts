@@ -1,14 +1,15 @@
 "use server";
 
 import {
+  ForgotPasswordErrors,
+  ForgotPasswordFormResponseType,
   OTPFormErrors,
   OTPFormReturnType,
-  OTPType,
   SigninSignupFormErrors,
   SigninSignupReturnType,
 } from "@/types/auth-types";
 import { isCorrectFormat } from "@/utils/isCorrectFormat";
-import { generateOTPCode, verifyOTP } from "./otp";
+import { generateOTPCode, OTPType, verifyOTP } from "./otp";
 import { signIn } from "./signin";
 import { cookies } from "next/headers";
 import { caesarCrypt } from "@/utils/caesarCrypt";
@@ -92,7 +93,7 @@ export const validateOTPForm = async (
 
   const error: OTPFormErrors = {};
 
-  if (!otp && isNaN(Number(otp))) {
+  if (!otp || isNaN(Number(otp))) {
     error.otp = "Invalid otp";
   }
 
@@ -105,5 +106,29 @@ export const validateOTPForm = async (
     return { error: {}, success: false, errorMessage };
   }
 
+  return { error: {}, success: true, errorMessage: null };
+};
+
+// Validate Forgot Password Form
+export const validateForgotPasswordForm = async (
+  prevState: ForgotPasswordFormResponseType,
+  formData: FormData
+): Promise<ForgotPasswordFormResponseType> => {
+  const email = (formData.get("email") as string).trim();
+
+  const error: ForgotPasswordErrors = {};
+
+  if (!email || !isCorrectFormat("email", email)) {
+    error.email = "Email is required";
+  }
+
+  if (Object.keys(error).length > 0) {
+    return { error, success: false, errorMessage: null };
+  }
+
+  const errorMessage = await generateOTPCode("recovery", email);
+  if (errorMessage) {
+    return { error: {}, success: false, errorMessage };
+  }
   return { error: {}, success: true, errorMessage: null };
 };

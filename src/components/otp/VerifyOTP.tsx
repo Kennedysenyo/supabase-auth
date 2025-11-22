@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState, useEffect, useState, useTransition } from "react";
+import { useActionState, useEffect, useState } from "react";
 import styles from "./VerifyOTP.module.css";
-import { OTPFormReturnType, OTPType } from "@/types/auth-types";
+import { OTPFormReturnType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
+import { OTPType } from "@/actions/auth/otp";
 
 interface Props {
   email: string;
@@ -99,18 +100,21 @@ export default function VerifyOTP({ email, pass }: Props) {
         </div>
 
         <form action={formAction}>
-          <input
-            type="text"
-            name="otp"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            placeholder="Enter 6-digit code"
-            title="(six digits)"
-            maxLength={6}
-            minLength={6}
-            autoComplete="one-time-code"
-            className={!!state.error.otp ? styles.inputError : ""}
-          />
+          <label>
+            Token <br />
+            <input
+              type="text"
+              name="otp"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              placeholder="Enter 6-digit code"
+              title="(six digits)"
+              maxLength={6}
+              minLength={6}
+              autoComplete="off"
+              className={!!state.error.otp ? styles.inputError : ""}
+            />
+          </label>
           <div>
             <span>Didn't get code?</span>
             <div
