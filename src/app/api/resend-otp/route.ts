@@ -8,7 +8,7 @@ import { redis } from "@/lib/redis/redis";
 
 const limiter = new Ratelimit({
   redis,
-  limiter: Ratelimit.fixedWindow(3, "60 m"),
+  limiter: Ratelimit.fixedWindow(3, "1 m"),
 });
 
 export const POST = async (request: NextRequest) => {
@@ -34,18 +34,18 @@ export const POST = async (request: NextRequest) => {
       );
     }
 
-    if (!email || !isCorrectFormat("email", email)) {
+    if (type === "signup" && !password) {
       return NextResponse.json(
-        { message: "Invalid email format" },
+        {
+          message: "Password is required for signup OTP",
+        },
         { status: 400 }
       );
     }
 
-    if (type === "signup" && !password) {
+    if (!email || !isCorrectFormat("email", email)) {
       return NextResponse.json(
-        {
-          message: "Password is required for signup OTP resend",
-        },
+        { message: "Invalid email format" },
         { status: 400 }
       );
     }
