@@ -51,16 +51,16 @@ export const validateSigninSignupForm = async (
     return { errors, success: false, errorMessage: null };
   }
 
+  // encrypt password
+  const encryptedPassword = caesarCrypt("encrypt", password, password.length);
+
   const errorMessage = isLogin
     ? await signIn(email, password)
-    : await generateOTPCode(email, password, "signup");
+    : await generateOTPCode("signup", email, encryptedPassword);
 
   if (errorMessage) {
     return { errors: {}, success: false, errorMessage };
   }
-
-  // encrypt password
-  const encryptedPassword = caesarCrypt("encrypt", password, password.length);
 
   const cookieStore = await cookies();
   cookieStore.set("email", email, {

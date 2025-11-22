@@ -1,35 +1,54 @@
 "use server";
 
 import { OTPType } from "@/types/auth-types";
+import { caesarCrypt } from "@/utils/caesarCrypt";
 import { handleError } from "@/utils/error-handler";
 import { createAdminClient, createClient } from "@/utils/supabase/server";
-import { cookies } from "next/headers";
 
 export const generateOTPCode = async (
+  type: OTPType,
   email: string,
-  password: string,
-  type: OTPType
+  password?: string
 ): Promise<string | null> => {
   try {
     const supabaseAdmin = await createAdminClient();
-    const { data, error } = await supabaseAdmin.auth.admin.generateLink({
-      type: "signup",
-      email,
-      password,
-    });
 
-    console.log("This generated the code");
+    if (type === "signup") {
+      const decipheredPassword = caesarCrypt(
+        "decrypt",
+        password!,
+        password!.length
+      );
 
-    if (error || !data) {
-      throw error;
+      const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+        type,
+        email,
+        password: decipheredPassword,
+      });
+
+      if (error || !data) {
+        throw error;
+      }
+
+      // TODO: Send OTP to email
+      console.log("Signup OTP", data.properties?.email_otp);
+
+      return null;
+    } else {
+      const { data, error } = await supabaseAdmin.auth.admin.generateLink({
+        type,
+        email,
+      });
+
+      if (error || !data) {
+        throw error;
+      }
+
+      // TODO: Send Recover Password OTP
+      console.log("Recovery OTP", data.properties.email_otp);
+      return null;
     }
-
-    // Send OTP to email
-    console.log("Signup OTP", data.properties?.email_otp);
-
-    return null;
   } catch (error) {
-    console.log("Error Occured");
     return handleError(error);
   }
 };
@@ -42,7 +61,6 @@ export const verifyOTP = async (
 ): Promise<string | null> => {
   try {
     const { auth } = await createClient();
-    console.log("This is the email recieved", email);
     const { error } = await auth.verifyOtp({
       email,
       token,

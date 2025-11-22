@@ -38,6 +38,7 @@ export default function VerifyOTP({ email, pass }: Props) {
       const nextRoute = pass ? "/" : "/set-new-password";
       startTransition(async () => {
         removeCookie("pass");
+        // removeCookie("email");
       });
       if (!pending) {
         router.push(nextRoute);
