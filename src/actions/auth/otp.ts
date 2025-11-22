@@ -1,10 +1,14 @@
 "use server";
+
+import { OTPType } from "@/types/auth-types";
 import { handleError } from "@/utils/error-handler";
-import { createAdminClient } from "@/utils/supabase/server";
+import { createAdminClient, createClient } from "@/utils/supabase/server";
+import { cookies } from "next/headers";
 
 export const generateOTPCode = async (
   email: string,
-  password: string
+  password: string,
+  type: OTPType
 ): Promise<string | null> => {
   try {
     const supabaseAdmin = await createAdminClient();
@@ -26,6 +30,34 @@ export const generateOTPCode = async (
     return null;
   } catch (error) {
     console.log("Error Occured");
+    return handleError(error);
+  }
+};
+
+/** verifyOTP */
+export const verifyOTP = async (
+  token: string,
+  email: string,
+  type: OTPType
+): Promise<string | null> => {
+  try {
+    const { auth } = await createClient();
+    console.log("This is the email recieved", email);
+    const { error } = await auth.verifyOtp({
+      email,
+      token,
+      type,
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    const cookieStore = await cookies();
+    if (cookieStore.has("email")) cookieStore.delete("email");
+
+    return null;
+  } catch (error) {
     return handleError(error);
   }
 };

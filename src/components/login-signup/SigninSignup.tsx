@@ -4,9 +4,9 @@ import Link from "next/link";
 import styles from "./SigninSignup.module.css";
 import { FcGoogle } from "react-icons/fc";
 import { ChangeEvent, useActionState, useEffect, useState } from "react";
-import { validateSigninSignup } from "@/actions/auth/form-validations";
+import { validateSigninSignupForm } from "@/actions/auth/form-validations";
 import { SigninSignupReturnType } from "@/types/auth-types";
-import { Loader } from "../Loader";
+import { Loader } from "../utility/Loader";
 import { useRouter } from "next/navigation";
 
 interface Props {
@@ -42,7 +42,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
   };
 
   const [state, formAction, isPending] = useActionState(
-    validateSigninSignup.bind(null, isLogin),
+    validateSigninSignupForm.bind(null, isLogin),
     initialState
   );
 

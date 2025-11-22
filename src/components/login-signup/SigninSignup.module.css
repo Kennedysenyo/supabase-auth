@@ -34,7 +34,7 @@
 .formDiv > div > .errorMessage {
   color: var(--destructive);
   text-align: center;
-  height: 1rem;
+  min-height: 1rem;
   margin-bottom: 1rem;
 }
 

@@ -12,8 +12,8 @@
 .formDiv {
   width: 100%;
   max-width: 500px;
-  padding: 2rem 0.5rem;
   border-radius: 10px;
+  padding: 2rem 0.5rem;
   border: 0.85px solid var(--mute);
   background-color: var(--background);
 }
@@ -23,11 +23,23 @@
   letter-spacing: 2px;
   font-size: 3rem;
   color: var(--foreground);
+  text-align: center;
 }
 
 .formDiv p {
   color: var(--text-secondary);
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.formDiv > div {
+  min-height: 1rem;
+  margin-bottom: 1rem;
+}
+
+.formDiv > div > .errorMessage {
+  color: var(--destructive);
+  text-align: center;
 }
 
 .formDiv form {
@@ -59,13 +71,17 @@ input::placeholder {
   margin-top: -50px;
 }
 
+.formDiv .inputError {
+  outline-color: var(--destructive);
+}
+
 .formDiv form div {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.formDiv form div button {
+.formDiv form div .resendBtn {
   color: var(--text-primary);
   font-size: 1rem;
   cursor: pointer;
@@ -73,7 +89,7 @@ input::placeholder {
   transition: color 0.2s ease;
 }
 
-.formDiv form div button:hover {
+.formDiv form div .resendBtn:hover {
   color: var(--secondary);
 }
 
@@ -86,6 +102,10 @@ input::placeholder {
   background-color: var(--primary);
   color: var(--background);
   transform: background-color 0.3s ease;
+}
+
+.formDiv form > button.isPending {
+  pointer-events: none;
 }
 
 .formDiv form > button {

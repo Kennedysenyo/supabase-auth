@@ -1,4 +1,4 @@
-import { SigninSignup } from "@/components/utility/login-signup/SigninSignup";
+import { SigninSignup } from "@/components/login-signup/SigninSignup";
 
 export default function SignUpPage() {
   return (

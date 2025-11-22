@@ -1,14 +1,19 @@
 "use server";
 
 import {
+  OTPFormErrors,
+  OTPFormReturnType,
+  OTPType,
   SigninSignupFormErrors,
   SigninSignupReturnType,
 } from "@/types/auth-types";
 import { isCorrectFormat } from "@/utils/isCorrectFormat";
-import { generateOTPCode } from "./otp";
+import { generateOTPCode, verifyOTP } from "./otp";
 import { signIn } from "./signin";
+import { cookies } from "next/headers";
+import { caesarCrypt } from "@/utils/caesarCrypt";
 
-export const validateSigninSignup = async (
+export const validateSigninSignupForm = async (
   isLogin: boolean,
   prevState: SigninSignupReturnType,
   formData: FormData
@@ -48,11 +53,56 @@ export const validateSigninSignup = async (
 
   const errorMessage = isLogin
     ? await signIn(email, password)
-    : await generateOTPCode(email, password);
+    : await generateOTPCode(email, password, "signup");
 
   if (errorMessage) {
     return { errors: {}, success: false, errorMessage };
   }
 
+  // encrypt password
+  const encryptedPassword = caesarCrypt("encrypt", password, password.length);
+
+  const cookieStore = await cookies();
+  cookieStore.set("email", email, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+    path: "/",
+    maxAge: 15 * 60,
+  });
+  cookieStore.set("pass", encryptedPassword, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "strict",
+    path: "/",
+    maxAge: 15 * 60,
+  });
+
   return { errors: {}, success: true, errorMessage: null };
+};
+
+// Validate OTP Form
+export const validateOTPForm = async (
+  { email, type }: { email: string; type: OTPType },
+  prevState: OTPFormReturnType,
+  formData: FormData
+): Promise<OTPFormReturnType> => {
+  const otp = (formData.get("otp") as string).trim();
+
+  const error: OTPFormErrors = {};
+
+  if (!otp && isNaN(Number(otp))) {
+    error.otp = "Invalid otp";
+  }
+
+  if (Object.keys(error).length > 0) {
+    return { error, success: false, errorMessage: null };
+  }
+
+  const errorMessage = await verifyOTP(otp, email, type);
+  if (errorMessage) {
+    return { error: {}, success: false, errorMessage };
+  }
+
+  return { error: {}, success: true, errorMessage: null };
 };
