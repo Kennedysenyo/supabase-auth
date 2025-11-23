@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { ChangeEvent, useActionState, useEffect, useState } from "react";
 import styles from "./VerifyOTP.module.css";
 import { OTPFormReturnType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
@@ -18,6 +18,7 @@ export default function VerifyOTP({ email, pass }: Props) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isFeedbackError, setIsFeedbackError] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<string>("");
+  const [otpInput, setOtpInput] = useState<string>("");
 
   const initialState: OTPFormReturnType = {
     error: {},
@@ -33,6 +34,10 @@ export default function VerifyOTP({ email, pass }: Props) {
     validateOTPForm.bind(null, { email, type: verifiyType }),
     initialState
   );
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setOtpInput(e.target.value);
+  };
 
   const handleResendOTP = async () => {
     try {
@@ -107,11 +112,12 @@ export default function VerifyOTP({ email, pass }: Props) {
               name="otp"
               inputMode="numeric"
               pattern="[0-9]*"
-              placeholder="Enter 6-digit code"
+              placeholder="######"
               title="(six digits)"
               maxLength={6}
               minLength={6}
               autoComplete="off"
+              onChange={handleChange}
               className={!!state.error.otp ? styles.inputError : ""}
             />
           </label>
