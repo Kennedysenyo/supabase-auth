@@ -35,3 +35,16 @@ export type ForgotPasswordFormResponseType = {
   success: boolean;
   errorMessage: string | null;
 };
+
+// Set New Password Types
+
+export type SetNewPasswordErrors = {
+  password?: string;
+  cnfrmPassword?: string;
+};
+
+export type SetNewPasswordFormReturnType = {
+  errors: SetNewPasswordErrors;
+  success: boolean;
+  errorMessage: string | null;
+};

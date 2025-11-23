@@ -9,7 +9,7 @@ import { validateForgotPasswordForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 
-export const ForgetPassword = () => {
+export const ForgotPassword = () => {
   const [input, setInput] = useState("");
   const router = useRouter();
 
@@ -29,6 +29,7 @@ export const ForgetPassword = () => {
 
   useEffect(() => {
     if (state.success) {
+      setInput("");
       router.push("/verify-otp");
     }
   }, [state.success, router]);

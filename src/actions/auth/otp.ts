@@ -5,6 +5,7 @@ import { handleError } from "@/utils/error-handler";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 
 export type OTPType = "recovery" | "signup";
+
 export const generateOTPCode = async (
   type: OTPType,
   email: string,

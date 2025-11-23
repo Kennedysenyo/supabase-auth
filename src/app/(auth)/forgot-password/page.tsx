@@ -1,5 +1,5 @@
-import { ForgetPassword } from "@/components/forgot-password/ForgetPassword";
+import { ForgotPassword } from "@/components/forgot-password/ForgotPassword";
 
 export default function ForgotPassowordPage() {
-  return <ForgetPassword />;
+  return <ForgotPassword />;
 }
