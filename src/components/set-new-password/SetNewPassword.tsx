@@ -63,7 +63,9 @@ export const SetNewPassword = ({ email }: Prop) => {
               type="password"
               name="password"
               placeholder="*********"
+              value={passwordInputs.password}
               onChange={handleChange}
+              className={!!state.errors.password ? styles.inputError : ""}
             />
           </label>
           <label>
@@ -72,7 +74,9 @@ export const SetNewPassword = ({ email }: Prop) => {
               type="password"
               name="cnfrmPassword"
               placeholder="*********"
+              value={passwordInputs.cnfrmPassword}
               onChange={handleChange}
+              className={!!state.errors.cnfrmPassword ? styles.inputError : ""}
             />
           </label>
           <button>{isPending ? <Loader size={27} /> : "Save"}</button>
