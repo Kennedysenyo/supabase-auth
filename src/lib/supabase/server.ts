@@ -1,3 +1,4 @@
+"use server";
 import { createServerClient } from "@supabase/ssr";
 import { createClient as createNewClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
@@ -31,6 +32,7 @@ export const getUser = async () => {
     if (error || !data) {
       throw error;
     }
+    return data.user;
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message);

@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import { cookies } from "next/headers";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -7,7 +8,7 @@ export async function updateSession(request: NextRequest) {
   });
 
   const supabase = createServerClient(
-    process.env.SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_ANON_KEY!,
     {
       cookies: {
@@ -32,6 +33,30 @@ export async function updateSession(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  const authRoute = ["/login", "/signup", "forgot-password"];
+  const pathname = request.nextUrl.pathname;
+  const cookieStore = await cookies();
+  const isRecovery: boolean = cookieStore.has("pass");
+
+  if (pathname === "/set-new-password" && !user) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
+  if (user && isRecovery) {
+    if (pathname === "/verify-otp" && !isRecovery) {
+      return NextResponse.redirect(new URL("/set-new-password", request.url));
+    }
+
+    if (pathname !== "/set-new-password") {
+      return NextResponse.redirect(new URL("/set-new-password", request.url));
+    }
+    return supabaseResponse;
+  }
+
+  if (user && authRoute.includes(pathname)) {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
 
   return supabaseResponse;
 }

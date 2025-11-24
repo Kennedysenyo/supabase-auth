@@ -117,6 +117,7 @@ export default function VerifyOTP({ email, pass }: Props) {
               maxLength={6}
               minLength={6}
               autoComplete="off"
+              value={otpInput}
               onChange={handleChange}
               className={!!state.error.otp ? styles.inputError : ""}
             />
