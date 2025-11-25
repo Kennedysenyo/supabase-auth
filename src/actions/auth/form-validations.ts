@@ -16,6 +16,7 @@ import { signIn } from "./signin";
 import { cookies } from "next/headers";
 import { caesarCrypt } from "@/utils/caesarCrypt";
 import { resetPassword } from "../reset-password";
+import { removeCookie } from "@/utils/removeCookie";
 
 // validate login / signup
 export const validateSigninSignupForm = async (
@@ -109,7 +110,9 @@ export const validateOTPForm = async (
   if (errorMessage) {
     return { error: {}, success: false, errorMessage };
   }
-
+  if (type === "signup") {
+    await removeCookie("pass");
+  }
   return { error: {}, success: true, errorMessage: null };
 };
 
@@ -183,5 +186,6 @@ export const validateSetNewPasswordForm = async (
   if (errorMessage) {
     return { errors: {}, success: false, errorMessage };
   }
+  await removeCookie("recovery-mode");
   return { errors: {}, success: true, errorMessage: null };
 };

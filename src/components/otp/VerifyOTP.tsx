@@ -95,7 +95,7 @@ export default function VerifyOTP({ email, pass, isRecoveryMode }: Props) {
     if (state.success) {
       const nextRoute = isRecoveryMode ? "/set-new-password" : "/";
 
-      router.push(nextRoute);
+      router.replace(nextRoute);
     }
   }, [state.success, router]);
 
