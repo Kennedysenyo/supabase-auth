@@ -31,6 +31,14 @@ export const validateSigninSignupForm = async (
     ? (formData.get("cnfrmPassword") as string).trim()
     : undefined;
 
+  const rememberMe: string | undefined = isLogin
+    ? (formData.get("rememberMe") as string)
+    : undefined;
+
+  console.log("Details recieved", email, password, rememberMe);
+
+  console.log("REMEMBER ME", !!rememberMe);
+
   const errors: SigninSignupFormErrors = {};
 
   if (!email) {
@@ -59,7 +67,7 @@ export const validateSigninSignupForm = async (
   const encryptedPassword = caesarCrypt("encrypt", password, password.length);
 
   const errorMessage = isLogin
-    ? await signIn(email, password)
+    ? await signIn(email, password, !!rememberMe)
     : await generateOTPCode("signup", email, encryptedPassword);
 
   if (errorMessage) {

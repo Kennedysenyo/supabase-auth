@@ -19,6 +19,7 @@ interface FormFieldsType {
   email: string;
   password: string;
   cnfrmPassword: string;
+  rememberMe: boolean;
 }
 
 export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
@@ -26,7 +27,11 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
     email: "",
     password: "",
     cnfrmPassword: "",
+    rememberMe: false,
   });
+  // useEffect(() => {
+  //   console.log(formFields);
+  // }, [formFields.rememberMe]);
 
   const router = useRouter();
 
@@ -37,8 +42,12 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
   };
 
   const onChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormFields((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.currentTarget;
+    console.log("The checkbox is ", checked);
+    setFormFields((prev) => ({
+      ...prev,
+      [name]: type === "checkbox" ? checked : value,
+    }));
   };
 
   const [state, formAction, isPending] = useActionState(
@@ -53,6 +62,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
         email: "",
         password: "",
         cnfrmPassword: "",
+        rememberMe: false,
       });
 
       router.push(nextRoute);
@@ -121,7 +131,12 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
             {isLogin && (
               <div>
                 <label>
-                  <input type="checkbox" />
+                  <input
+                    type="checkbox"
+                    name="rememberMe"
+                    onChange={onChangeHandler}
+                    checked={formFields.rememberMe}
+                  />
                   Remember me
                 </label>
                 <Link href="/forgot-password">Forgot password</Link>

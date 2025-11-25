@@ -34,11 +34,11 @@ export const getUser = async () => {
     }
     return data.user;
   } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message);
-    } else {
-      console.error(error as string);
-    }
+    // if (error instanceof Error) {
+    //   console.error(error.message);
+    // } else {
+    //   console.error(error as string);
+    // }
     return null;
   }
 };
