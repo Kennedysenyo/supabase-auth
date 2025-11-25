@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  ChangeEvent,
-  useActionState,
-  useEffect,
-  useState,
-  useTransition,
-} from "react";
+import { ChangeEvent, useActionState, useEffect, useState } from "react";
 import styles from "./VerifyOTP.module.css";
 import { OTPFormReturnType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
