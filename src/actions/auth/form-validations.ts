@@ -143,6 +143,14 @@ export const validateForgotPasswordForm = async (
     sameSite: "strict",
     maxAge: 60 * 15,
   });
+
+  cookieStore.set("recovery-mode", "true", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: true,
+    path: "/",
+    maxAge: 60 * 15,
+  });
   return { error: {}, success: true, errorMessage: null };
 };
 

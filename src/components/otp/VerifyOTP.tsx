@@ -1,6 +1,12 @@
 "use client";
 
-import { ChangeEvent, useActionState, useEffect, useState } from "react";
+import {
+  ChangeEvent,
+  useActionState,
+  useEffect,
+  useState,
+  useTransition,
+} from "react";
 import styles from "./VerifyOTP.module.css";
 import { OTPFormReturnType } from "@/types/auth-types";
 import { validateOTPForm } from "@/actions/auth/form-validations";
@@ -11,10 +17,10 @@ import { OTPType } from "@/actions/auth/otp";
 interface Props {
   email: string;
   pass?: string;
+  isRecoveryMode: boolean;
 }
 
-export default function VerifyOTP({ email, pass }: Props) {
-  const isSignup: boolean = pass ? true : false;
+export default function VerifyOTP({ email, pass, isRecoveryMode }: Props) {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isFeedbackError, setIsFeedbackError] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<string>("");
@@ -26,7 +32,8 @@ export default function VerifyOTP({ email, pass }: Props) {
     errorMessage: null,
   };
 
-  const verifiyType: OTPType = isSignup ? "signup" : "recovery";
+  const verifiyType: OTPType = isRecoveryMode ? "recovery" : "signup";
+  console.log("The type of otp verification is ", verifiyType);
 
   const router = useRouter();
 
@@ -78,7 +85,6 @@ export default function VerifyOTP({ email, pass }: Props) {
   };
 
   useEffect(() => {
-    console.log(state.errorMessage);
     if (state.errorMessage) {
       setIsFeedbackError(true);
       setFeedback(state.errorMessage);
@@ -87,7 +93,7 @@ export default function VerifyOTP({ email, pass }: Props) {
 
   useEffect(() => {
     if (state.success) {
-      const nextRoute = pass ? "/" : "/set-new-password";
+      const nextRoute = isRecoveryMode ? "/set-new-password" : "/";
 
       router.push(nextRoute);
     }

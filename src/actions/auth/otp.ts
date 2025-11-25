@@ -3,6 +3,7 @@
 import { caesarCrypt } from "@/utils/caesarCrypt";
 import { handleError } from "@/utils/error-handler";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { removeCookie } from "@/utils/removeCookie";
 
 export type OTPType = "recovery" | "signup";
 
@@ -70,6 +71,9 @@ export const verifyOTP = async (
 
     if (error) {
       throw error;
+    }
+    if (type === "signup") {
+      await removeCookie("pass");
     }
 
     return null;

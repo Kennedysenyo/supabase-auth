@@ -37,14 +37,15 @@ export async function updateSession(request: NextRequest) {
   const authRoute = ["/login", "/signup", "forgot-password"];
   const pathname = request.nextUrl.pathname;
   const cookieStore = await cookies();
-  const isRecovery: boolean = cookieStore.has("pass");
+  const isRecoveryMode: boolean =
+    cookieStore.get("recovery-mode")?.value === "true";
 
-  if (pathname === "/set-new-password" && !user) {
+  if (pathname === "/set-new-password" && (!user || !isRecoveryMode)) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  if (user && isRecovery) {
-    if (pathname === "/verify-otp" && !isRecovery) {
+  if (user && isRecoveryMode) {
+    if (pathname === "/verify-otp") {
       return NextResponse.redirect(new URL("/set-new-password", request.url));
     }
 

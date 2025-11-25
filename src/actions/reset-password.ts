@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { handleError } from "@/utils/error-handler";
 import { logout } from "./auth/logout";
+import { removeCookie } from "@/utils/removeCookie";
 
 export const resetPassword = async (
   email: string,
@@ -14,6 +15,8 @@ export const resetPassword = async (
     if (error || !data) {
       throw error;
     }
+
+    await removeCookie("recovery-mode");
 
     // TODO: Decide on whether you want to collect the
     // from logout or not.
