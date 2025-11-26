@@ -1,35 +1,47 @@
 "use client";
 
 import { MessageType, ToastContext } from "@/contexts/ToastContext";
-import { ReactNode, useEffect, useState } from "react";
-
-let TOAST_ID = 0;
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 type TimeoutType = {
   id: number;
   timeoutId: NodeJS.Timeout;
 };
 
+// let TOAST_ID = 0;
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<MessageType[]>([]);
-  const [timeouts, setTimeouts] = useState<TimeoutType[]>([]);
+  const [_timeouts, setTimeouts] = useState<TimeoutType[]>([]);
+  const [currentId, setCurrentId] = useState(0);
 
   const updateToast = ({ message, type }: MessageType) => {
     setToasts((prev) => [
-      { id: ++TOAST_ID, message, type, active: true },
+      {
+        id: currentId,
+        message,
+        type,
+        active: true,
+      },
       ...prev,
     ]);
+    setCurrentId((prev) => prev + 1);
   };
 
   useEffect(() => {
     if (toasts.length !== 0) {
-      const id = toasts[0].id;
+      const id = toasts[toasts.length - 1].id;
       const timeoutId = setTimeout(() => {
-        makeInactive(id);
+        makeInactive(id!);
       }, 3000);
-      setTimeouts((prev) => [...prev, { id, timeoutId }]);
+
+      if (id) {
+        setTimeouts((prev) => [...prev, { id, timeoutId }]);
+      }
+    } else {
+      // TOAST_ID = 0;
+      setCurrentId(0);
     }
-  }, [toasts]);
+  }, [toasts.length]);
 
   const makeInactive = (id: number) => {
     setToasts((prev) =>
@@ -37,7 +49,15 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
         toast.id === id ? { ...toast, active: !toast.active } : toast
       )
     );
-    setTimeouts((prev) => prev.filter((timeout) => timeout.id !== id));
+    setTimeouts((prev) =>
+      prev.filter((timeout) => {
+        if (timeout.id === id) {
+          clearTimeout(timeout.timeoutId);
+        } else {
+          return timeout;
+        }
+      })
+    );
     removeToast();
   };
 

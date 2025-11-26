@@ -1,23 +1,27 @@
 "use client";
+import { TiTimes } from "react-icons/ti";
 import styles from "./Toast.module.css";
 
 import { useToast } from "@/hooks/useToast";
 
-// const TaostMessage = ({id, }) => {
-//   return (
-
-//   )
-// }
-
 export const Toast = () => {
-  const { toasts } = useToast();
+  const { toasts, makeToastInactive } = useToast();
 
   const toastElements = toasts.map((toast) => (
     <li
       key={toast.id}
-      className={`${styles.listItem} ${toast.active ? styles.active : ""}`}
+      className={`${styles.listItem} ${toast.active ? styles.active : ""} ${
+        styles[toast.type]
+      }`}
     >
-      {toast.message}
+      <button
+        className={styles.closeBtn}
+        onClick={() => makeToastInactive(toast.id!)}
+      >
+        <TiTimes size={20} />
+      </button>
+      {toast.message} ID:
+      {toast.id}
     </li>
   ));
   return <ul className={styles.toast}>{toastElements}</ul>;

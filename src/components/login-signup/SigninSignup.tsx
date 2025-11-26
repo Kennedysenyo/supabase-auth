@@ -8,6 +8,7 @@ import { validateSigninSignupForm } from "@/actions/auth/form-validations";
 import { SigninSignupReturnType } from "@/types/auth-types";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/useToast";
 
 interface Props {
   title: string;
@@ -29,9 +30,8 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
     cnfrmPassword: "",
     rememberMe: false,
   });
-  // useEffect(() => {
-  //   console.log(formFields);
-  // }, [formFields.rememberMe]);
+
+  const { updateToast } = useToast();
 
   const router = useRouter();
 
@@ -66,6 +66,12 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
       });
 
       router.push(nextRoute);
+    }
+    if (isLogin) {
+      updateToast({ message: "Login Successfull", type: "success" });
+      updateToast({ message: "Login Successfull", type: "error" });
+      updateToast({ message: "Login Successfull", type: "success" });
+      updateToast({ message: "Login Successfull", type: "info" });
     }
   }, [state.success, router]);
 

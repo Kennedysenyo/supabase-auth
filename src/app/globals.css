@@ -9,7 +9,8 @@
   --primary-hover: #ec4e56;
   --white: #ffffff;
   --black: #000;
-  --destructive: #f81313;
+  --destructive: #f32727;
+  --success: #36b836;
   --accent: #c5b6a0;
 }
 
@@ -24,7 +25,8 @@
   --primary-hover: #ea454c;
   --white: #ffffff;
   --black: #000;
-  --destructive: #e71616;
+  --destructive: #eb3535;
+  --success: #1b661b;
   --accent: #635848;
 }
 
@@ -43,6 +45,8 @@ body {
   /* display: flex;
   flex-direction: column; */
   height: 100vh;
+  width: 100vw;
+  overflow: hidden;
   position: relative;
 }
 

@@ -1,10 +1,10 @@
 import { createContext } from "react";
 
 export type MessageType = {
-  id: number;
+  id?: number;
   message: string;
   type: "error" | "info" | "success";
-  active: boolean;
+  active?: boolean;
 };
 interface ToastType {
   toasts: MessageType[];
