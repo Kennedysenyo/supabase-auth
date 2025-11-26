@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn/ChangeThemeBtn";
 import { ToastProvider } from "@/providers/ToastProvider";
+import { Toast } from "@/components/utility/Toast/Toast";
 
 export const metadata: Metadata = {
   title: "Supabase Auth",
@@ -53,6 +54,7 @@ export default function RootLayout({
           <body className={poppins.className}>
             <main>{children}</main>
             <ChangeThemeBtn />
+            <Toast />
           </body>
         </ToastProvider>
       </ThemeProvider>
