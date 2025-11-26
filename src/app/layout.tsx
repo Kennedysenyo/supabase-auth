@@ -3,6 +3,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn/ChangeThemeBtn";
+import { ToastProvider } from "@/providers/ToastProvider";
 
 export const metadata: Metadata = {
   title: "Supabase Auth",
@@ -48,10 +49,12 @@ export default function RootLayout({
         </style>
       </head>
       <ThemeProvider>
-        <body className={poppins.className}>
-          <main>{children}</main>
-          <ChangeThemeBtn />
-        </body>
+        <ToastProvider>
+          <body className={poppins.className}>
+            <main>{children}</main>
+            <ChangeThemeBtn />
+          </body>
+        </ToastProvider>
       </ThemeProvider>
     </html>
   );
