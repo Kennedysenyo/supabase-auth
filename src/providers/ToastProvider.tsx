@@ -36,6 +36,8 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
 
         setTimeouts((prev) => [...prev, { id, timeoutId }]);
       }
+    } else {
+      toastIdRef.current = 0;
     }
   }, [toasts]);
 

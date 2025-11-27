@@ -10,6 +10,7 @@ export const Toast = () => {
   const toastElements = toasts.map((toast) => (
     <li
       key={toast.id}
+      style={{ zIndex: toast.id }}
       className={`${styles.listItem} ${toast.active ? styles.active : ""} ${
         styles[toast.type]
       }`}
@@ -20,8 +21,7 @@ export const Toast = () => {
       >
         <TiTimes size={20} />
       </button>
-      {toast.message} ID:
-      {toast.id}
+      {toast.message}
     </li>
   ));
   return <ul className={styles.toast}>{toastElements}</ul>;
