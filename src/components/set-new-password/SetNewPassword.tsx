@@ -6,6 +6,7 @@ import { SetNewPasswordFormReturnType } from "@/types/auth-types";
 import { validateSetNewPasswordForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/useToast";
 
 type Prop = {
   email: string;
@@ -14,6 +15,7 @@ type PasswordInputs = {
   password: string;
   cnfrmPassword: string;
 };
+
 export const SetNewPassword = ({ email }: Prop) => {
   const router = useRouter();
 
@@ -21,6 +23,8 @@ export const SetNewPassword = ({ email }: Prop) => {
     password: "",
     cnfrmPassword: "",
   });
+
+  const { updateToast } = useToast();
 
   const initialState: SetNewPasswordFormReturnType = {
     errors: {},
@@ -42,6 +46,10 @@ export const SetNewPassword = ({ email }: Prop) => {
       setPasswordInputs({
         password: "",
         cnfrmPassword: "",
+      });
+      updateToast({
+        message: "New password set successfully",
+        type: "success",
       });
       router.replace("/login");
     }
