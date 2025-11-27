@@ -8,69 +8,64 @@ type TimeoutType = {
   timeoutId: NodeJS.Timeout;
 };
 
-// let TOAST_ID = 0;
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
   const [toasts, setToasts] = useState<MessageType[]>([]);
   const [_timeouts, setTimeouts] = useState<TimeoutType[]>([]);
-  const [currentId, setCurrentId] = useState(0);
+
+  const toastIdRef = useRef(0);
 
   const updateToast = ({ message, type }: MessageType) => {
-    setToasts((prev) => [
-      {
-        id: currentId,
-        message,
-        type,
-        active: true,
-      },
-      ...prev,
-    ]);
-    setCurrentId((prev) => prev + 1);
+    const id = toastIdRef.current++;
+    const currentToast = {
+      id,
+      message,
+      type,
+      active: true,
+    };
+
+    setToasts((prev) => [currentToast, ...prev]);
   };
 
   useEffect(() => {
     if (toasts.length !== 0) {
       const id = toasts[toasts.length - 1].id;
-      const timeoutId = setTimeout(() => {
-        makeInactive(id!);
-      }, 3000);
+      if (id || id === 0) {
+        const timeoutId = setTimeout(() => {
+          makeToastInactive(id);
+        }, 3000);
 
-      if (id) {
         setTimeouts((prev) => [...prev, { id, timeoutId }]);
       }
-    } else {
-      // TOAST_ID = 0;
-      setCurrentId(0);
     }
-  }, [toasts.length]);
+  }, [toasts]);
 
-  const makeInactive = (id: number) => {
+  const makeToastInactive = (id: number) => {
     setToasts((prev) =>
       prev.map((toast) =>
-        toast.id === id ? { ...toast, active: !toast.active } : toast
+        toast.id === id ? { ...toast, active: false } : toast
       )
     );
     setTimeouts((prev) =>
       prev.filter((timeout) => {
         if (timeout.id === id) {
           clearTimeout(timeout.timeoutId);
+          return false;
         } else {
-          return timeout;
+          return true;
         }
       })
     );
-    removeToast();
+    removeToast(id);
   };
 
-  const removeToast = () => {
+  const removeToast = (id: number) => {
     setTimeout(() => {
-      setToasts((prev) => prev.filter((toast) => toast.active !== false));
-    }, 3000);
+      setToasts((prev) => prev.filter((toast) => toast.id !== id));
+    }, 2000);
   };
 
   return (
-    <ToastContext.Provider
-      value={{ toasts, updateToast, makeToastInactive: makeInactive }}
-    >
+    <ToastContext.Provider value={{ toasts, updateToast, makeToastInactive }}>
       {children}
     </ToastContext.Provider>
   );
