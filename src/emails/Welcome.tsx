@@ -50,7 +50,7 @@ export default function Email({ url, name }: Props) {
             style={{
               textAlign: "center",
               letterSpacing: "2px",
-              color: "ffffff",
+              color: "#ffffff",
             }}
           >
             GYM Purpose
@@ -74,8 +74,8 @@ export default function Email({ url, name }: Props) {
               letterSpacing: "1px",
             }}
           >
-            Welcome to GYM Purpose - your go-to shop for premium gym kits from
-            your favorite brands{" "}
+            Welcome to <strong>GYM Purpose</strong> - your go-to shop for
+            premium gym kits from your favorite brands{" "}
           </Text>
           <Hr />
 
@@ -92,7 +92,7 @@ export default function Email({ url, name }: Props) {
                 textAlign: "center",
                 fontWeight: "600",
                 letterSpacing: "1px",
-                color: "ffffff",
+                color: "#ffffff",
                 textDecoration: "none",
               }}
               href={url}
@@ -110,6 +110,20 @@ export default function Email({ url, name }: Props) {
             athlete, we've got the gear you need to crush your goals. Browse
             exclusive kits, apparel, and accessories hand-picked for fitness
             enthusiasts like you.
+          </Text>
+          <Text
+            style={{
+              color: "#636364",
+            }}
+          >
+            Have fun,
+          </Text>
+          <Text
+            style={{
+              fontSize: "0.9rem",
+            }}
+          >
+            GYM Purpose Team.
           </Text>
         </Container>
       </Body>
