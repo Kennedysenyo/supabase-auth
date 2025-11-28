@@ -3,7 +3,10 @@
 import { caesarCrypt } from "@/utils/caesarCrypt";
 import { handleError } from "@/utils/error-handler";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
-import { sendWelcomeEmailAction } from "../emails/send-email";
+import {
+  sendOTPEmailAction,
+  sendWelcomeEmailAction,
+} from "../emails/send-email";
 
 export type OTPType = "recovery" | "signup";
 
@@ -33,6 +36,16 @@ export const generateOTPCode = async (
       }
 
       // TODO: Send OTP to email
+      const otp = data.properties?.email_otp;
+      if (otp) {
+        await sendOTPEmailAction(
+          email,
+          "Signup Verification Code",
+          otp,
+          "signup",
+          process.env.BASE_URL!
+        );
+      }
       console.log("Signup OTP", data.properties?.email_otp);
 
       return null;
@@ -47,6 +60,16 @@ export const generateOTPCode = async (
       }
 
       // TODO: Send Recover Password OTP
+      const otp = data.properties?.email_otp;
+      if (otp) {
+        await sendOTPEmailAction(
+          email,
+          "Password Recovery OTP",
+          otp,
+          "recovery",
+          process.env.BASE_URL!
+        );
+      }
       console.log("Recovery OTP", data.properties.email_otp);
       return null;
     }

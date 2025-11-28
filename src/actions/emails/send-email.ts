@@ -1,3 +1,4 @@
+import OTPEmail from "@/emails/OTP";
 import PasswordResetEmail from "@/emails/PasswordReset";
 import WelcomeEmail from "@/emails/Welcome";
 import { resend } from "@/lib/resend/resend";
@@ -26,5 +27,20 @@ export const sendResetPasswordEmailAction = async (
     to: email,
     subject: "Password Has Been Reset",
     react: PasswordResetEmail({ domain }),
+  });
+};
+
+export const sendOTPEmailAction = async (
+  email: string,
+  subject: string,
+  otp: string,
+  type: "recovery" | "signup",
+  domain: string
+) => {
+  await resend.emails.send({
+    from: "noreply@kencoding.dev",
+    to: email,
+    subject,
+    react: OTPEmail({ code: otp, type, domain }),
   });
 };
