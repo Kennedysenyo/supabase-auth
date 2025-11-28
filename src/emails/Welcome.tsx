@@ -17,7 +17,7 @@ type Props = {
   domain: string;
 };
 
-export default function Email({ url, name, domain }: Props) {
+export default function WelcomeEmail({ url, name, domain }: Props) {
   return (
     <Html>
       <Head>

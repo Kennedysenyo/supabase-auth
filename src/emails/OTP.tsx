@@ -15,7 +15,7 @@ type Props = {
   domain: string;
 };
 
-export default function OTP({ code, type, domain }: Props) {
+export default function OTPEmail({ code, type, domain }: Props) {
   return (
     <Html>
       <Head>
