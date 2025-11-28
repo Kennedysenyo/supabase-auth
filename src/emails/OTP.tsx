@@ -90,8 +90,8 @@ export default function OTP({ code, type }: Props) {
             <Container
               style={{
                 width: "50%",
-                padding: "1.3rem 1rem",
-                borderRadius: "10px",
+                padding: "1.1rem 1rem",
+
                 backgroundColor: "#f8f8f8",
                 textAlign: "center",
               }}
@@ -103,7 +103,7 @@ export default function OTP({ code, type }: Props) {
                   color: "#ea454c",
                 }}
               >
-                <strong>{code}</strong>
+                <strong>{343554}</strong>
               </Text>
             </Container>
           </Section>
