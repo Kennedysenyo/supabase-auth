@@ -10,7 +10,7 @@ export const sendWelcomeEmailAction = async (
   domain: string
 ) => {
   await resend.emails.send({
-    from: `welcome@kencoding.dev`,
+    from: `GYM Purpose <welcome@kencoding.dev>`,
     to: email,
     subject,
     react: WelcomeEmail({ url, domain }),
@@ -23,7 +23,7 @@ export const sendResetPasswordEmailAction = async (
   name?: string
 ) => {
   await resend.emails.send({
-    from: "noreply@kencoding.dev",
+    from: "GYM Purpose <noreply@kencoding.dev>",
     to: email,
     subject: "Password Has Been Reset",
     react: PasswordResetEmail({ domain }),
@@ -38,7 +38,7 @@ export const sendOTPEmailAction = async (
   domain: string
 ) => {
   await resend.emails.send({
-    from: "noreply@kencoding.dev",
+    from: "GYM Purpose <noreply@kencoding.dev>",
     to: email,
     subject,
     react: OTPEmail({ code: otp, type, domain }),
