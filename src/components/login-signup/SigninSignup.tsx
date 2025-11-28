@@ -64,7 +64,9 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
         cnfrmPassword: "",
         rememberMe: false,
       });
-      updateToast({ message: "Login Successfull", type: "success" });
+      if (isLogin) {
+        updateToast({ message: "Login Successfull", type: "success" });
+      }
       router.push(nextRoute);
     }
   }, [state.success, router]);

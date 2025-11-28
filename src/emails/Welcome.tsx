@@ -40,11 +40,10 @@ export default function WelcomeEmail({ url, name, domain }: Props) {
           backgroundColor: "#f8f8f8",
         }}
       >
-        <Section
+        <Container
           style={{
             backgroundColor: "#ea454c",
             padding: "2rem",
-            margin: 0,
           }}
         >
           <Heading
@@ -56,7 +55,7 @@ export default function WelcomeEmail({ url, name, domain }: Props) {
           >
             GYM Purpose
           </Heading>
-        </Section>
+        </Container>
         <Container
           style={{
             padding: "0 1rem",

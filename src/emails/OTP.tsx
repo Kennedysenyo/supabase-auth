@@ -39,11 +39,10 @@ export default function OTPEmail({ code, type, domain }: Props) {
           color: "#181818",
         }}
       >
-        <Section
+        <Container
           style={{
             backgroundColor: "#ea454c",
             padding: "2rem",
-            margin: 0,
           }}
         >
           <Heading
@@ -55,7 +54,7 @@ export default function OTPEmail({ code, type, domain }: Props) {
           >
             GYM Purpose
           </Heading>
-        </Section>
+        </Container>
         <Container
           style={{
             padding: "0 1rem",
