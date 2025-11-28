@@ -73,12 +73,14 @@ export const verifyOTP = async (
       throw error;
     }
 
-    await sendWelcomeEmailAction(
-      email,
-      "Welcome to GYM Purpose",
-      `${process.env.BASE_URL!}/products`,
-      process.env.BASE_URL!
-    );
+    if (type === "signup") {
+      await sendWelcomeEmailAction(
+        email,
+        "Welcome to GYM Purpose",
+        `${process.env.BASE_URL!}/products`,
+        process.env.BASE_URL!
+      );
+    }
 
     return null;
   } catch (error) {

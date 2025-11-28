@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { handleError } from "@/utils/error-handler";
 import { logout } from "./logout";
+import { sendResetPasswordEmailAction } from "../emails/send-email";
 
 export const resetPassword = async (
   email: string,
@@ -21,6 +22,7 @@ export const resetPassword = async (
     if (logoutError) {
       throw new Error(logoutError);
     }
+    await sendResetPasswordEmailAction(email, process.env.BASE_URL!);
     return null;
   } catch (error) {
     return handleError(error);
