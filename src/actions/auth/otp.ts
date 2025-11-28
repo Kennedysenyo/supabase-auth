@@ -3,6 +3,7 @@
 import { caesarCrypt } from "@/utils/caesarCrypt";
 import { handleError } from "@/utils/error-handler";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { sendWelcomeEmailAction } from "../emails/send-email";
 
 export type OTPType = "recovery" | "signup";
 
@@ -71,6 +72,13 @@ export const verifyOTP = async (
     if (error) {
       throw error;
     }
+
+    await sendWelcomeEmailAction(
+      email,
+      "Welcome to GYM Purpose",
+      `${process.env.BASE_URL!}/products`,
+      process.env.BASE_URL!
+    );
 
     return null;
   } catch (error) {
