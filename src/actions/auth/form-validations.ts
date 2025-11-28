@@ -15,7 +15,7 @@ import { generateOTPCode, OTPType, verifyOTP } from "./otp";
 import { signIn } from "./signin";
 import { cookies } from "next/headers";
 import { caesarCrypt } from "@/utils/caesarCrypt";
-import { resetPassword } from "../reset-password";
+import { resetPassword } from "./reset-password";
 import { removeCookie } from "@/utils/removeCookie";
 
 // validate login / signup
@@ -35,9 +35,9 @@ export const validateSigninSignupForm = async (
     ? (formData.get("rememberMe") as string)
     : undefined;
 
-  console.log("Details recieved", email, password, rememberMe);
+  // console.log("Details recieved", email, password, rememberMe);
 
-  console.log("REMEMBER ME", !!rememberMe);
+  // console.log("REMEMBER ME", !!rememberMe);
 
   const errors: SigninSignupFormErrors = {};
 

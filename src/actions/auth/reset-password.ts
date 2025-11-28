@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { handleError } from "@/utils/error-handler";
-import { logout } from "./auth/logout";
+import { logout } from "./logout";
 
 export const resetPassword = async (
   email: string,

@@ -43,7 +43,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
 
   const onChangeHandler = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.currentTarget;
-    console.log("The checkbox is ", checked);
+    // console.log("The checkbox is ", checked);
     setFormFields((prev) => ({
       ...prev,
       [name]: type === "checkbox" ? checked : value,

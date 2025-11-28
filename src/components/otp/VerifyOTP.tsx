@@ -27,7 +27,6 @@ export default function VerifyOTP({ email, pass, isRecoveryMode }: Props) {
   };
 
   const verifiyType: OTPType = isRecoveryMode ? "recovery" : "signup";
-  console.log("The type of otp verification is ", verifiyType);
 
   const router = useRouter();
 
