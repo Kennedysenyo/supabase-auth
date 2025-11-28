@@ -14,9 +14,10 @@ import {
 type Props = {
   url: string;
   name?: string;
+  domain: string;
 };
 
-export default function Email({ url, name }: Props) {
+export default function Email({ url, name, domain }: Props) {
   return (
     <Html>
       <Head>
@@ -24,7 +25,7 @@ export default function Email({ url, name }: Props) {
           fontFamily="Poppins"
           fallbackFontFamily="sans-serif"
           webFont={{
-            url: "family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900",
+            url: `${domain}/fonts/Poppins-Regular.woff2`,
             format: "woff2",
           }}
           fontWeight={500}
