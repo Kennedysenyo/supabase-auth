@@ -20,6 +20,7 @@ const signInWith = (provider: ProviderType) => async () => {
     }
 
     if (data.url) {
+      console.log("The redirect url is ", data.url);
       redirect(data.url);
     }
   } catch (error) {

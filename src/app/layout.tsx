@@ -7,8 +7,8 @@ import { ToastProvider } from "@/providers/ToastProvider";
 import { Toast } from "@/components/utility/Toast/Toast";
 
 export const metadata: Metadata = {
-  title: "Supabase Auth",
-  description: "A simple project to demonstrate how to implement supabase auth",
+  title: "GYM Purpose",
+  description: "Your go-to shop for premium gym kits from your favorite brands",
 };
 
 const poppins = Poppins({
