@@ -48,3 +48,5 @@ export type SetNewPasswordFormReturnType = {
   success: boolean;
   errorMessage: string | null;
 };
+
+export type ProviderType = "google";

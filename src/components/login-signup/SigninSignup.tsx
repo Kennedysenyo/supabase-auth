@@ -9,6 +9,7 @@ import { SigninSignupReturnType } from "@/types/auth-types";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/useToast";
+import { signInWithGoogle } from "@/actions/auth/social-login";
 
 interface Props {
   title: string;
@@ -154,7 +155,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
               )}
             </button>
           </form>
-          <button>
+          <button onClick={signInWithGoogle}>
             <FcGoogle size={47} className={styles.googleIcon} />
             {isLogin ? "Sign in with Google" : "Sign up with Google"}
           </button>
