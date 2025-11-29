@@ -11,7 +11,7 @@ const signInWith = (provider: ProviderType) => async () => {
     const { data, error } = await auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${process.env.BASE_URL}/api/auth/callback`,
+        redirectTo: `${process.env.BASE_URL!}/api/auth/callback/`,
       },
     });
 
