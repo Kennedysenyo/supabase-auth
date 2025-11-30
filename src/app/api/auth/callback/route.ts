@@ -1,5 +1,6 @@
 "use server";
 
+import { sendWelcomeEmailAction } from "@/actions/emails/send-email";
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -16,7 +17,13 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    console.log("This is the data", data);
+
+    if (data) {
+      // TODO: Check if user doesn't already exist in userd DB.
+      // Send welcome email if user is new.
+      const { user } = data;
+      sendWelcomeEmailAction(user?.email!);
+    }
 
     if (!error) {
       const forwardedHost = request.headers.get("x-forwarded-host"); // original origin before load balancer

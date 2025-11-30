@@ -38,13 +38,7 @@ export const generateOTPCode = async (
       // TODO: Send OTP to email
       const otp = data.properties?.email_otp;
       if (otp) {
-        await sendOTPEmailAction(
-          email,
-          "Signup Verification Code",
-          otp,
-          "signup",
-          process.env.BASE_URL!
-        );
+        await sendOTPEmailAction(email, otp, "signup");
       }
       console.log("Signup OTP", data.properties?.email_otp);
 
@@ -62,13 +56,7 @@ export const generateOTPCode = async (
       // TODO: Send Recover Password OTP
       const otp = data.properties?.email_otp;
       if (otp) {
-        await sendOTPEmailAction(
-          email,
-          "Password Recovery OTP",
-          otp,
-          "recovery",
-          process.env.BASE_URL!
-        );
+        await sendOTPEmailAction(email, otp, "recovery");
       }
       console.log("Recovery OTP", data.properties.email_otp);
       return null;
@@ -97,12 +85,7 @@ export const verifyOTP = async (
     }
 
     if (type === "signup") {
-      await sendWelcomeEmailAction(
-        email,
-        "Welcome to GYM Purpose",
-        `${process.env.BASE_URL!}/products`,
-        process.env.BASE_URL!
-      );
+      await sendWelcomeEmailAction(email);
     }
 
     return null;

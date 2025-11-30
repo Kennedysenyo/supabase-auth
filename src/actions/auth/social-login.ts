@@ -12,7 +12,9 @@ const signInWith = (provider: ProviderType) => async () => {
     const baseUrl = process.env.BASE_URL!;
 
     if (!baseUrl) {
-      throw new Error("BASE_URL url is required for OAuth.");
+      throw new Error(
+        "BASE_URL environment variable url is required for OAuth."
+      );
     }
 
     const redirectURL = `${baseUrl}/api/auth/callback`;
