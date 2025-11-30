@@ -52,14 +52,14 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
   };
 
   const handleOauthSignup = async () => {
-    const result = await signInWithGoogle();
-    if (!result) {
+    const url = await signInWithGoogle();
+    if (!url) {
       updateToast({
         message: isLogin ? "Failed Oauth login" : "Failed signup Oauth",
         type: "error",
       });
     } else {
-      router.push(result);
+      window.location.href = url;
     }
   };
 
