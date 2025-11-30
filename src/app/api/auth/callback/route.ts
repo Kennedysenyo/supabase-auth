@@ -18,14 +18,14 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
-    if (data) {
-      // TODO: Check if user doesn't already exist in userd DB.
-      // Send welcome email if user is new.
-      const { user } = data;
-      sendWelcomeEmailAction(user?.email!);
-    }
-
     if (!error) {
+      if (data) {
+        // TODO: Check if user doesn't already exist in userd DB.
+        // Send welcome email if user is new.
+        const { user } = data;
+        sendWelcomeEmailAction(user?.email!);
+      }
+
       const forwardedHost = request.headers.get("x-forwarded-host"); // original origin before load balancer
       const isLocalEnv = process.env.NODE_ENV === "development";
       if (isLocalEnv) {

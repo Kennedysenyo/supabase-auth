@@ -3,7 +3,7 @@
   --foreground: #030303;
   --text-primary: #181818;
   --text-secondary: #636364;
-  --mute: #c4c4c4;
+  --mute: #d1cece6c;
   --primary: #ea454c;
   --secondary: #e4696f;
   --primary-hover: #ec4e56;
@@ -19,7 +19,7 @@
   --foreground: #f8f8f8;
   --text-primary: #c4c4c4;
   --text-secondary: #636364;
-  --mute: #5e5c5c;
+  --mute: #9b9b9b3b;
   --primary: #ec4e56;
   --secondary: #ee757b;
   --primary-hover: #ea454c;
@@ -46,7 +46,7 @@ body {
   flex-direction: column; */
   height: 100vh;
   width: 100vw;
-  overflow: hidden;
+  overflow-x: hidden;
   position: relative;
 }
 
@@ -81,4 +81,3 @@ textarea {
   border: none;
   outline: none;
 }
-
