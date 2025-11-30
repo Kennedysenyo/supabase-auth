@@ -43,7 +43,7 @@ export default function VerifyOTP({ email, pass, isRecoveryMode }: Props) {
     try {
       setIsLoading(true);
 
-      const response = await fetch("/api/resend-otp", {
+      const response = await fetch("/api/auth/resend-otp", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
