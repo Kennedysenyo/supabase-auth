@@ -159,10 +159,12 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
               )}
             </button>
           </form>
-          <button formAction={signInWithGoogle}>
-            <FcGoogle size={47} className={styles.googleIcon} />
-            {isLogin ? "Sign in with Google" : "Sign up with Google"}
-          </button>
+          <form>
+            <button formAction={signInWithGoogle}>
+              <FcGoogle size={47} className={styles.googleIcon} />
+              {isLogin ? "Sign in with Google" : "Sign up with Google"}
+            </button>
+          </form>
           <small>
             {isLogin
               ? "Don't have an account yet?"

@@ -23,10 +23,10 @@ export default function OTPEmail({ code, type, domain }: Props) {
           fontFamily="Poppins"
           fallbackFontFamily="sans-serif"
           webFont={{
-            url: `${domain}/fonts/Poppins-Regular.woff2`,
+            url: `${process.env.BASE_URL!}/fonts/Poppins-Regular.woff2`,
             format: "woff2",
           }}
-          fontWeight={500}
+          fontWeight={400}
           fontStyle="normal"
         />
       </Head>

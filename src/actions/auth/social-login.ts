@@ -5,7 +5,7 @@ import { ProviderType } from "@/types/auth-types";
 import { handleError } from "@/utils/error-handler";
 import { redirect } from "next/navigation";
 
-const signInWith = (provider: ProviderType) => async () => {
+const signInWith = async (provider: ProviderType) => async () => {
   try {
     const { auth } = await createClient();
     const redirectURL = `${process.env.BASE_URL!}/api/auth/callback`;
@@ -29,4 +29,4 @@ const signInWith = (provider: ProviderType) => async () => {
   }
 };
 
-export const signInWithGoogle = signInWith("google");
+export const signInWithGoogle = await signInWith("google");
