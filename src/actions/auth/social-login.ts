@@ -8,10 +8,11 @@ import { redirect } from "next/navigation";
 const signInWith = (provider: ProviderType) => async () => {
   try {
     const { auth } = await createClient();
+    const redirectURL = `${process.env.BASE_URL!}/api/auth/callback`;
     const { data, error } = await auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${process.env.BASE_URL!}/api/auth/callback/`,
+        redirectTo: redirectURL,
       },
     });
 

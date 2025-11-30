@@ -51,9 +51,9 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
     }));
   };
 
-  const handleOauthSignup = async () => {
-    await signInWithGoogle();
-  };
+  // const handleOauthSignup = async () => {
+  //   await ();
+  // };
 
   const [state, formAction, isPending] = useActionState(
     validateSigninSignupForm.bind(null, isLogin),
@@ -159,7 +159,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
               )}
             </button>
           </form>
-          <button onClick={handleOauthSignup}>
+          <button formAction={signInWithGoogle}>
             <FcGoogle size={47} className={styles.googleIcon} />
             {isLogin ? "Sign in with Google" : "Sign up with Google"}
           </button>
