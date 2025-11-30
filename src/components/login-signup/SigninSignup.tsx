@@ -51,9 +51,17 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
     }));
   };
 
-  // const handleOauthSignup = async () => {
-  //   await ();
-  // };
+  const handleOauthSignup = async () => {
+    const result = await signInWithGoogle();
+    if (!result) {
+      updateToast({
+        message: isLogin ? "Failed Oauth login" : "Failed signup Oauth",
+        type: "error",
+      });
+    } else {
+      router.push(result);
+    }
+  };
 
   const [state, formAction, isPending] = useActionState(
     validateSigninSignupForm.bind(null, isLogin),
@@ -159,12 +167,12 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
               )}
             </button>
           </form>
-          <form>
-            <button formAction={signInWithGoogle}>
-              <FcGoogle size={47} className={styles.googleIcon} />
-              {isLogin ? "Sign in with Google" : "Sign up with Google"}
-            </button>
-          </form>
+
+          <button onClick={handleOauthSignup}>
+            <FcGoogle size={47} className={styles.googleIcon} />
+            {isLogin ? "Sign in with Google" : "Sign up with Google"}
+          </button>
+
           <small>
             {isLogin
               ? "Don't have an account yet?"
