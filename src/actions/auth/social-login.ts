@@ -20,6 +20,10 @@ const signInWith = (provider: ProviderType) => async () => {
       provider,
       options: {
         redirectTo: redirectURL,
+        queryParams: {
+          prompt: "select_account",
+          access_type: "offline",
+        },
       },
     });
 
