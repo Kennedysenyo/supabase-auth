@@ -33,6 +33,7 @@
 .formDiv > div p {
   color: var(--text-secondary);
   margin-bottom: 0.3em;
+  font-size: var(--fs-sm);
 }
 
 .formDiv > div > .errorMessage {
@@ -84,8 +85,9 @@ input[type="password"]::placeholder {
 .formDiv form div label {
   display: flex;
   align-items: center;
-  max-width: 37%;
+  max-width: 50%;
   overflow: hidden;
+  font-size: var(--fs-sm);
 }
 
 .formDiv form div label input[type="checkbox"] {
@@ -96,6 +98,7 @@ input[type="password"]::placeholder {
 
 .formDiv form div a {
   transition: color 0.2s ease;
+  font-size: var(--fs-sm);
 }
 
 .formDiv form div a:hover {
