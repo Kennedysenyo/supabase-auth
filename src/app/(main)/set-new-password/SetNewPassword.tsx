@@ -4,7 +4,7 @@ import { ChangeEvent, useActionState, useEffect, useState } from "react";
 import styles from "./SetNewPassword.module.css";
 import { SetNewPasswordFormReturnType } from "@/types/auth-types";
 import { validateSetNewPasswordForm } from "@/actions/auth/form-validations";
-import { Loader } from "../utility/Loader/Loader";
+import { Loader } from "../../../components/utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/useToast";
 

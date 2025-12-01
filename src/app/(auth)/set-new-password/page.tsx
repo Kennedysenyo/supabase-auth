@@ -1,5 +1,5 @@
 import { logout } from "@/actions/auth/logout";
-import { SetNewPassword } from "@/components/set-new-password/SetNewPassword";
+import { SetNewPassword } from "@/app/(main)/set-new-password/SetNewPassword";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
