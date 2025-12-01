@@ -104,7 +104,7 @@ input[type="password"]::placeholder {
 .formDiv form button {
   padding: 0.5em 0.7em;
   border-radius: 10px;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   cursor: pointer;
 
   background-color: var(--primary);
@@ -116,9 +116,9 @@ input[type="password"]::placeholder {
 }
 
 .formDiv > div > button {
-  padding: 0.5em 0.7em;
+  padding: 0.2em 0.7em;
   border-radius: 10px;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   cursor: pointer;
 
   border: 1px solid var(--mute);
@@ -130,7 +130,7 @@ input[type="password"]::placeholder {
   margin-bottom: 1rem;
 }
 .formDiv > div > button .googleIcon {
-  width: 60px;
+  width: 50px;
 }
 
 .formDiv small {

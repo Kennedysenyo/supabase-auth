@@ -8,6 +8,7 @@ import { ForgotPasswordFormResponseType } from "@/types/auth-types";
 import { validateForgotPasswordForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
+import { ChangeThemeBtn } from "../utility/ChangeThemeBtn/ChangeThemeBtn";
 
 export const ForgotPassword = () => {
   const [input, setInput] = useState("");
@@ -69,6 +70,7 @@ export const ForgotPassword = () => {
           </div>
         </form>
       </div>
+      <ChangeThemeBtn />
     </div>
   );
 };

@@ -7,6 +7,7 @@ import { validateOTPForm } from "@/actions/auth/form-validations";
 import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 import { OTPType } from "@/actions/auth/otp";
+import { ChangeThemeBtn } from "../utility/ChangeThemeBtn/ChangeThemeBtn";
 
 interface Props {
   email: string;
@@ -141,6 +142,7 @@ export default function VerifyOTP({ email, pass, isRecoveryMode }: Props) {
           </button>
         </form>
       </div>
+      <ChangeThemeBtn />
     </div>
   );
 }

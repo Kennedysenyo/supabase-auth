@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
-import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn/ChangeThemeBtn";
 import { ToastProvider } from "@/providers/ToastProvider";
 import { Toast } from "@/components/utility/Toast/Toast";
 
@@ -53,7 +52,7 @@ export default function RootLayout({
         <ToastProvider>
           <body className={poppins.className}>
             <main>{children}</main>
-            <ChangeThemeBtn />
+
             <Toast />
           </body>
         </ToastProvider>

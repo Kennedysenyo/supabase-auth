@@ -10,6 +10,7 @@ import { Loader } from "../utility/Loader/Loader";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/useToast";
 import { signInWithGoogle } from "@/actions/auth/social-login";
+import { ChangeThemeBtn } from "../utility/ChangeThemeBtn/ChangeThemeBtn";
 
 interface Props {
   title: string;
@@ -169,7 +170,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
           </form>
 
           <button onClick={handleOauthSignup}>
-            <FcGoogle size={47} className={styles.googleIcon} />
+            <FcGoogle size={40} className={styles.googleIcon} />
             {isLogin ? "Sign in with Google" : "Sign up with Google"}
           </button>
 
@@ -190,6 +191,7 @@ export const SigninSignup = ({ title, subtitle, isLogin }: Props) => {
           <img src="/img/signin.webp" alt="Signup image" />
         </div>
       )}
+      <ChangeThemeBtn />
     </div>
   );
 };
