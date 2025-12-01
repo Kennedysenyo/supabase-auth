@@ -4,6 +4,7 @@ import styles from "./page.module.css";
 export default function TermsAndConditionsPage() {
   return (
     <div className={styles.page}>
+      {/* TODO: Add FAQ page */}
       <div className={styles.banner}>
         <h1>Terms & Condtions</h1>
         <h2>GYM Purpose</h2>
