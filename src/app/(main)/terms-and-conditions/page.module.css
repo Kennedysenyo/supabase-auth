@@ -13,7 +13,7 @@
 
 .banner h1 {
   text-align: center;
-  font-size: 3rem;
+  /* font-size: 3rem; */
 }
 .page h3 {
   color: var(--text-primary);

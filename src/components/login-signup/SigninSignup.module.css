@@ -8,11 +8,13 @@
 .formDiv {
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* align-items: center; */
   padding: 1.5rem;
+  margin-top: 3rem;
 }
 
 .formDiv > div {
+  height: fit-content;
   margin: 0 auto;
   max-width: 400px;
   width: 100%;
@@ -25,7 +27,7 @@
 
 .formDiv > div h1 {
   text-transform: uppercase;
-  font-size: 2.5rem;
+  /* font-size: 2.5rem; */
   letter-spacing: 2px;
 }
 
@@ -49,7 +51,7 @@
 }
 
 .formDiv label {
-  font-size: 1rem;
+  font-size: var(--fs-base);
   width: 100%;
 }
 
@@ -60,7 +62,7 @@
   padding: 0.5em 0.9em;
   border-radius: 10px;
   width: 100%;
-  font-size: 1rem;
+  font-size: var(--fs-base);
   transition: 0.2s;
 }
 
@@ -70,7 +72,7 @@
 }
 
 input[type="password"]::placeholder {
-  font-size: 1.4rem;
+  font-size: var(--fs-base);
   margin-top: -50px;
 }
 
@@ -104,7 +106,7 @@ input[type="password"]::placeholder {
 .formDiv form button {
   padding: 0.5em 0.7em;
   border-radius: 10px;
-  font-size: 1.2rem;
+  font-size: var(--fs-md);
   cursor: pointer;
 
   background-color: var(--primary);
@@ -118,7 +120,7 @@ input[type="password"]::placeholder {
 .formDiv > div > button {
   padding: 0.2em 0.7em;
   border-radius: 10px;
-  font-size: 1.2rem;
+  font-size: var(--fs-md);
   cursor: pointer;
 
   border: 1px solid var(--mute);
@@ -135,7 +137,7 @@ input[type="password"]::placeholder {
 
 .formDiv small {
   text-align: center;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .formDiv small a {

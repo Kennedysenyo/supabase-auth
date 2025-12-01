@@ -12,6 +12,13 @@
   --destructive: #f32727;
   --success: #36b836;
   --accent: #c5b6a0;
+
+  --fs-sm: clamp(0.775rem, 0.6rem + 0.2vw, 0.9rem);
+  --fs-base: clamp(0.85rem, 0.8rem + 0.4vw, 1rem);
+  --fs-md: clamp(1rem, 0.9rem + 0.6vw, 1.3rem);
+  --fs-lg: clamp(1.3rem, 1.05rem + 1vw, 1.4rem);
+  --fs-xl: clamp(1.4rem, 1.25rem + 1.5vw, 1.9rem);
+  --fs-2xl: clamp(1.9rem, 1.75rem + 2vw, 2.4rem);
 }
 
 [data-theme="dark"] {
@@ -48,6 +55,28 @@ body {
   width: 100vw;
   overflow-x: hidden;
   position: relative;
+  line-height: 1.6;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+}
+h2 {
+  font-size: var(--fs-xl);
+}
+h3 {
+  font-size: var(--fs-lg);
+}
+
+h4 {
+  font-size: var(--fs-md);
+}
+p {
+  font-size: var(--fs-base);
+}
+
+small {
+  font-size: var(--fs-sm);
 }
 
 h1,

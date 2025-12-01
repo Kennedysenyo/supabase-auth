@@ -22,7 +22,7 @@
 .formDiv h1 {
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-size: 2.2rem;
+  /* font-size: 2.2rem; */
   color: var(--foreground);
   text-align: center;
 }
@@ -31,7 +31,7 @@
   color: var(--text-secondary);
   margin-bottom: 1rem;
   text-align: center;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .formDiv > div {
@@ -51,7 +51,7 @@
 }
 
 .formDiv label {
-  font-size: 1rem;
+  font-size: var(--fs-base);
   width: 100%;
 }
 
@@ -62,7 +62,7 @@
   padding: 0.4em;
   border-radius: 10px;
   width: 100%;
-  font-size: 1.3rem;
+  font-size: var(--fs-base);
   letter-spacing: 2px;
   text-align: center;
   transition: 0.2s;
@@ -74,7 +74,7 @@
 }
 
 input::placeholder {
-  font-size: 1.2rem;
+  font-size: var(--fs-base);
   margin-top: -50px;
 }
 
@@ -90,7 +90,7 @@ input::placeholder {
 
 .formDiv form div .resendBtn {
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: var(--fs-base);
   cursor: pointer;
   letter-spacing: 1px;
   transition: color 0.2s ease;
@@ -103,7 +103,7 @@ input::placeholder {
 .formDiv form > button {
   padding: 0.5em 0.7em;
   border-radius: 10px;
-  font-size: 1.4rem;
+  font-size: var(--fs-md);
   cursor: pointer;
 
   background-color: var(--primary);
