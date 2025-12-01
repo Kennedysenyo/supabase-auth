@@ -27,20 +27,19 @@
 
 .formDiv > div h1 {
   text-transform: uppercase;
-  /* font-size: 2.5rem; */
   letter-spacing: 2px;
 }
 
 .formDiv > div p {
   color: var(--text-secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.3em;
 }
 
 .formDiv > div > .errorMessage {
   color: var(--destructive);
   text-align: center;
   min-height: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.3em;
 }
 
 .formDiv > div form {

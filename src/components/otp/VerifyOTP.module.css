@@ -29,14 +29,14 @@
 
 .formDiv p {
   color: var(--text-secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.3em;
   text-align: center;
   font-size: var(--fs-sm);
 }
 
 .formDiv > div {
   min-height: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.3em;
 }
 
 .formDiv > div > .errorMessage {

@@ -6,7 +6,7 @@ export default function TermsAndConditionsPage() {
     <div className={styles.page}>
       {/* TODO: Add FAQ page */}
       <div className={styles.banner}>
-        <h1>Terms & Condtions</h1>
+        <h1>Terms & Conditions</h1>
         <h2>GYM Purpose</h2>
       </div>
       <div className={styles.content}>
