@@ -55,7 +55,7 @@ export const sendOTPEmailAction = async (
   try {
     const baseUrl = process.env.BASE_URL!;
 
-    if (baseUrl) {
+    if (!baseUrl) {
       throw new Error(
         "BASE_URL environment variable is required to send email"
       );
