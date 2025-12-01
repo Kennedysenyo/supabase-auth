@@ -25,8 +25,8 @@ export default function TermsAndConditionsPage() {
             </li>
             <li>
               Website:{" "}
-              <Link href="www.https://gym-purpose.kencoding.dev">
-                www.https://gym-purpose.kencoding.dev
+              <Link href="https://gym-purpose.kencoding.dev">
+                https://gym-purpose.kencoding.dev
               </Link>
             </li>
             <li>

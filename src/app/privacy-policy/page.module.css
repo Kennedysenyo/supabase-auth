@@ -1,0 +1,58 @@
+.page .banner {
+  background-image: url("/img/terms-and-conditions-banner.jpeg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  aspect-ratio: 8/1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  align-items: center;
+}
+
+.banner h1 {
+  text-align: center;
+  font-size: 3rem;
+}
+.page h3 {
+  color: var(--text-primary);
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  max-width: 800px;
+}
+.validity {
+  list-style: none;
+  color: var(--text-secondary);
+}
+
+.validity li span,
+.validity li a {
+  color: var(--text-primary);
+  margin-left: 10px;
+  font-weight: 500;
+}
+.page hr {
+  color: var(--mute);
+}
+
+.policies {
+  list-style: none;
+}
+
+.policies li h2 {
+  color: var(--secondary);
+}
+
+.policies li ul {
+  margin-left: 30px;
+}
+
+.policies li ul li span {
+  margin-right: 10px;
+  color: var(--foreground);
+}
