@@ -44,7 +44,7 @@
 .searchBarDiv {
   max-width: var(--w-container);
   margin: 0 auto;
-  padding: 1rem 1.5rem;
+  padding: 1.5rem;
 
   display: flex;
   justify-content: space-between;
@@ -87,7 +87,7 @@
   flex: 1 1 auto;
   flex-shrink: 2;
   background-color: var(--mute);
-  padding: 0.3em 1em;
+  padding: 0.5em 1em;
   border-radius: 10px 0 0 10px;
   min-width: 0;
   width: 100%;
@@ -99,7 +99,7 @@
 
 .searchBarDiv > .searchBar button {
   flex-shrink: 0;
-  padding: 0.1em 0.6em;
+  padding: 0.1em 1em 0.1em 0.6em;
   border-radius: 0 10px 10px 0;
   background-color: var(--primary);
   color: var(--background);
@@ -109,7 +109,7 @@
   flex-shrink: 0;
 }
 
-@media screen and (min-width: 678px) {
+@media screen and (min-width: 768px) {
   .logoDiv span {
     display: flex;
   }

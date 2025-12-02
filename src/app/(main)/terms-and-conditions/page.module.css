@@ -18,7 +18,7 @@
 
 .banner h1,
 .banner h2 {
-  color: var(--white);
+  color: var(--background);
 }
 
 .page h3 {

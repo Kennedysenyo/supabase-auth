@@ -21,6 +21,7 @@
   --fs-2xl: clamp(1.9rem, 1.75rem + 2vw, 2.4rem);
 
   --w-container: 1200px;
+  --w-container-sm: 1000px;
 }
 
 [data-theme="dark"] {

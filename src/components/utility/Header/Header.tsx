@@ -8,7 +8,6 @@ import { CiHeart, CiUser } from "react-icons/ci";
 import { User } from "@supabase/supabase-js";
 import { useMobile } from "@/hooks/useMobile";
 import Link from "next/link";
-import Image from "next/image";
 import { IoSearchOutline } from "react-icons/io5";
 import { PiShoppingCartThin } from "react-icons/pi";
 
@@ -19,6 +18,7 @@ export const Header = ({ user }: Props) => {
   const { isMobile } = useMobile();
   return (
     <header className={styles.header}>
+      {/* Top Nav */}
       <div className={styles.topNav}>
         <div className={styles.container}>
           {/* TODO: Make the top nav a marquee on mobile. 
@@ -30,7 +30,7 @@ export const Header = ({ user }: Props) => {
               <BsTelephone size={16} className={styles.icon} /> +233-545-744-331
             </div>
 
-            {!isMobile && !user && (
+            {!isMobile && (
               <>
                 |
                 <div>
@@ -52,6 +52,7 @@ export const Header = ({ user }: Props) => {
         </div>
       </div>
 
+      {/* Search bar section */}
       <div>
         <div className={styles.searchBarDiv}>
           <Link href="/" className={styles.logoDiv}>
