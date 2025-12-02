@@ -3,10 +3,14 @@
 import styles from "./Header.module.css";
 import { BsTelephone } from "react-icons/bs";
 import { SlEnvolopeLetter } from "react-icons/sl";
-import { CiUser } from "react-icons/ci";
+import { CiHeart, CiUser } from "react-icons/ci";
 
 import { User } from "@supabase/supabase-js";
 import { useMobile } from "@/hooks/useMobile";
+import Link from "next/link";
+import Image from "next/image";
+import { IoSearchOutline } from "react-icons/io5";
+import { PiShoppingCartThin } from "react-icons/pi";
 
 type Props = {
   user: User | null;
@@ -17,18 +21,20 @@ export const Header = ({ user }: Props) => {
     <header className={styles.header}>
       <div className={styles.topNav}>
         <div className={styles.container}>
-          <p>Nation Wide Deliver and Free Return</p>
+          {/* TODO: Make the top nav a marquee on mobile. 
+          TODO: Add animation to icons */}
+          <p>Nation Wide Delivery and Free Return</p>
 
           <div>
             <div>
-              <BsTelephone size={19} className={styles.icon} /> +233-545-744-331
+              <BsTelephone size={16} className={styles.icon} /> +233-545-744-331
             </div>
 
-            {!isMobile && (
+            {!isMobile && !user && (
               <>
                 |
                 <div>
-                  <SlEnvolopeLetter size={19} className={styles.icon} />
+                  <SlEnvolopeLetter size={15} className={styles.icon} />
                   contact@kencding.dev
                 </div>
               </>
@@ -37,11 +43,43 @@ export const Header = ({ user }: Props) => {
             {user && (
               <>
                 |
-                <div>
-                  <CiUser size={19} className={styles.icon} /> Account
-                </div>
+                <Link href="/profile">
+                  <CiUser size={16} className={styles.icon} /> Account
+                </Link>
               </>
             )}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div className={styles.searchBarDiv}>
+          <Link href="/" className={styles.logoDiv}>
+            <div className={styles.logo}>
+              <img src="/img/logos/logo-small.png" alt="logo" />
+            </div>
+            <span>GYM Purpose</span>
+          </Link>
+
+          <form className={styles.searchBar}>
+            <input
+              type="search"
+              name="search"
+              aria-label="Search products"
+              placeholder="Search here..."
+            />
+            <button>
+              <IoSearchOutline size={19} />
+            </button>
+          </form>
+
+          <div className={styles.cartAndFavDiv}>
+            <Link href="/products?favorites=true">
+              <CiHeart size={22} />
+            </Link>
+            <Link href="/cart">
+              <PiShoppingCartThin size={22} />
+            </Link>
           </div>
         </div>
       </div>

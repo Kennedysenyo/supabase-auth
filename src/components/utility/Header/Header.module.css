@@ -7,12 +7,12 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  /* justify-content: space-between; */
   padding: 0 1.5rem;
 }
 
 .topNav .container > p {
   display: none;
+  font-size: var(--fs-sm);
 }
 
 .topNav > .container > div {
@@ -21,14 +21,98 @@
   align-items: center;
   gap: 1rem;
 }
-.topNav > .container > div > div {
+.topNav > .container > div > div,
+.topNav > .container > div > a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-size: var(--fs-sm);
 }
 
-.topNav > .container .icon {
-  /* display: block; */
+/* .topNav .icon {
+  flex-shrink: 0;
+} */
+
+.header a {
+  transition: color 0.3s ease;
+}
+
+.header a:hover {
+  color: var(--primary);
+}
+
+.searchBarDiv {
+  max-width: var(--w-container);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.searchBarDiv > div {
+  display: flex;
+  align-items: center;
+}
+
+.logoDiv {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.logoDiv span {
+  font-weight: 800;
+  font-size: var(--fs-md);
+  display: none;
+}
+
+.logo {
+  width: 25px;
+}
+
+.searchBarDiv > div:last-of-type {
+  gap: 0.4rem;
+}
+.searchBarDiv > .searchBar {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  max-width: 600px;
+  border-radius: 10px;
+}
+
+.searchBarDiv > .searchBar > input {
+  flex: 1 1 auto;
+  flex-shrink: 2;
+  background-color: var(--mute);
+  padding: 0.3em 1em;
+  border-radius: 10px 0 0 10px;
+  min-width: 0;
+  width: 100%;
+}
+
+.searchBarDiv > .searchBar input::placeholder {
+  font-size: var(--fs-sm);
+}
+
+.searchBarDiv > .searchBar button {
+  flex-shrink: 0;
+  padding: 0.1em 0.6em;
+  border-radius: 0 10px 10px 0;
+  background-color: var(--primary);
+  color: var(--background);
+}
+
+.cartAndFavDiv > a {
+  flex-shrink: 0;
+}
+
+@media screen and (min-width: 678px) {
+  .logoDiv span {
+    display: flex;
+  }
 }
 
 @media screen and (min-width: 992px) {
