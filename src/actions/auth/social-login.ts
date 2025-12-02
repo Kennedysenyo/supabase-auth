@@ -3,7 +3,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { ProviderType } from "@/types/auth-types";
 import { handleError } from "@/utils/error-handler";
-import { redirect } from "next/navigation";
 
 const signInWith = (provider: ProviderType) => async () => {
   // TODO: Tidy up this file
@@ -16,7 +15,7 @@ const signInWith = (provider: ProviderType) => async () => {
         "BASE_URL environment variable url is required for OAuth."
       );
     }
-
+    // Publish your app on Google console.
     const redirectURL = `${baseUrl}/api/auth/callback`;
     const { data, error } = await auth.signInWithOAuth({
       provider,

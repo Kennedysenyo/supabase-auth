@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { ToastProvider } from "@/providers/ToastProvider";
 import { Toast } from "@/components/utility/Toast/Toast";
+import { MobileProvider } from "@/providers/MobileProvider";
 
 export const metadata: Metadata = {
   title: "GYM Purpose",
@@ -48,15 +49,17 @@ export default function RootLayout({
             `}
         </style>
       </head>
-      <ThemeProvider>
-        <ToastProvider>
-          <body className={poppins.className}>
-            <main>{children}</main>
+      <MobileProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <body className={poppins.className}>
+              <main>{children}</main>
 
-            <Toast />
-          </body>
-        </ToastProvider>
-      </ThemeProvider>
+              <Toast />
+            </body>
+          </ToastProvider>
+        </ThemeProvider>
+      </MobileProvider>
     </html>
   );
 }

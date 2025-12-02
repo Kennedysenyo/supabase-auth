@@ -1,0 +1,38 @@
+.topNav {
+  background-color: var(--mute);
+  padding: 0.5em 0;
+}
+.topNav > .container {
+  max-width: var(--w-container);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  padding: 0 1.5rem;
+}
+
+.topNav .container > p {
+  display: none;
+}
+
+.topNav > .container > div {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.topNav > .container > div > div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topNav > .container .icon {
+  /* display: block; */
+}
+
+@media screen and (min-width: 992px) {
+  .topNav .container > p {
+    display: unset;
+  }
+}
