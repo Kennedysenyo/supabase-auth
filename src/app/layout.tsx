@@ -56,7 +56,6 @@ export default function RootLayout({
           <MobileNavProvider>
             <body className={poppins.className}>
               <main>{children}</main>
-
               <Toast />
             </body>
           </MobileNavProvider>
