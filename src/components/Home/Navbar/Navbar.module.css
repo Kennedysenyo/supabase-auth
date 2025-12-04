@@ -4,16 +4,19 @@
   padding: 0 1.5rem;
 }
 
+.container nav {
+  background-color: var(--primary);
+  border-radius: 20px 20px 0 0;
+}
+
 .container ul {
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
   list-style: none;
   display: flex;
   gap: 0.5em;
   justify-content: space-between;
   max-width: var(--w-container-sm);
   margin: 0 auto;
-  background-color: var(--primary);
-  padding: 2rem 1.5rem 1rem 1.5rem;
-  border-radius: 20px 20px 0 0;
 }
 
 .container ul a {
@@ -24,4 +27,16 @@
 }
 .container ul a:hover {
   color: var(--foreground);
+}
+
+.mobileButtonDiv {
+  /* padding: 2rem 1.5rem 1rem 1.5rem; */
+  display: flex;
+}
+.mobileButtonDiv button {
+  margin-left: auto;
+  color: var(--foreground);
+  position: fixed;
+  z-index: 20;
+  right: 30px;
 }

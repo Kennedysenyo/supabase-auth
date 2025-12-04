@@ -12,6 +12,7 @@
   --destructive: #f32727;
   --success: #36b836;
   --accent: #c5b6a0;
+  --overlay-transparent: #00000069;
 
   --fs-sm: clamp(0.775rem, 0.6rem + 0.2vw, 0.9rem);
   --fs-base: clamp(0.85rem, 0.8rem + 0.4vw, 1rem);

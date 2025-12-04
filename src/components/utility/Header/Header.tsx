@@ -6,7 +6,7 @@ import { SlEnvolopeLetter } from "react-icons/sl";
 import { CiHeart, CiUser } from "react-icons/ci";
 
 import { User } from "@supabase/supabase-js";
-import { useMobile } from "@/hooks/useMobile";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import Link from "next/link";
 import { IoSearchOutline } from "react-icons/io5";
 import { PiShoppingCartThin } from "react-icons/pi";
@@ -15,7 +15,7 @@ type Props = {
   user: User | null;
 };
 export const Header = ({ user }: Props) => {
-  const { isMobile } = useMobile();
+  const { isMobile } = useIsMobile();
   return (
     <header className={styles.header}>
       {/* Top Nav */}

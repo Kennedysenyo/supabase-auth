@@ -1,15 +1,15 @@
 "use client";
 
-import { MobileContext } from "@/contexts/MobileContext";
+import { IsMobileContext } from "@/contexts/IsMobileContext";
 import { ReactNode, useEffect, useState } from "react";
 
-export const MobileProvider = ({ children }: { children: ReactNode }) => {
+export const IsMobileProvider = ({ children }: { children: ReactNode }) => {
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   const updateWindowWidth = () => {
     const mobileWidth = 768;
     const windowWidth = window.innerWidth;
-    setIsMobile(windowWidth > mobileWidth ? false : true);
+    setIsMobile(windowWidth <= mobileWidth);
   };
 
   useEffect(() => {
@@ -19,8 +19,8 @@ export const MobileProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <MobileContext.Provider value={{ isMobile }}>
+    <IsMobileContext.Provider value={{ isMobile }}>
       {children}
-    </MobileContext.Provider>
+    </IsMobileContext.Provider>
   );
 };
