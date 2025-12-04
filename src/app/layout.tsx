@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/providers/ThemeProvider";
+
 import { ToastProvider } from "@/providers/ToastProvider";
 import { Toast } from "@/components/utility/Toast/Toast";
 import { IsMobileProvider } from "@/providers/IsMobileProvider";
@@ -37,7 +37,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                const theme = localStorage.getItem('theme') || 'light';
+                const theme = localStorage.getItem('theme') || 'dark';
                 document.documentElement.setAttribute('data-theme', theme);
               })();
             `,
@@ -52,17 +52,15 @@ export default function RootLayout({
         </style>
       </head>
       <IsMobileProvider>
-        <ThemeProvider>
-          <ToastProvider>
-            <MobileNavProvider>
-              <body className={poppins.className}>
-                <main>{children}</main>
+        <ToastProvider>
+          <MobileNavProvider>
+            <body className={poppins.className}>
+              <main>{children}</main>
 
-                <Toast />
-              </body>
-            </MobileNavProvider>
-          </ToastProvider>
-        </ThemeProvider>
+              <Toast />
+            </body>
+          </MobileNavProvider>
+        </ToastProvider>
       </IsMobileProvider>
     </html>
   );
