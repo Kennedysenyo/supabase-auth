@@ -4,7 +4,7 @@
 }
 
 .container > div {
-  aspect-ratio: 2/1;
+  aspect-ratio: 2/0.8;
   object-fit: contain;
   overflow: hidden;
   background-image: url("/img/hero1.jpg");
@@ -26,8 +26,6 @@
   width: 100%;
   max-width: var(--w-container);
   margin: 0 auto;
-
-  transform: translateY(-50%);
 }
 
 .container > div > div p,
@@ -66,5 +64,14 @@
 @media screen and (min-width: 992px) {
   .container > div > div h1 {
     font-size: var(--fs-3xl);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .container > div > div h1 {
+    font-size: var(--fs-4xl);
+  }
+  .container > div > div {
+    transform: translateY(-10%);
   }
 }
