@@ -1,0 +1,15 @@
+.footer {
+  display: none;
+}
+
+.container {
+  max-width: var(--w-container);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+@media screen and (min-width: 768px) {
+  .footer {
+    display: block;
+  }
+}

@@ -33,25 +33,25 @@ export const Navbar = () => {
           <ul>
             <li>
               <Link href="/">
-                <TbHomeCheck size={25} />
+                <TbHomeCheck size={20} />
                 <small>Home</small>
               </Link>
             </li>
             <li>
               <Link href="/categories">
-                <RiMenuSearchLine size={25} />
+                <RiMenuSearchLine size={20} />
                 <small>Categories</small>
               </Link>
             </li>
             <li>
               <Link href="/cart">
-                <MdOutlineShoppingCart size={25} />
+                <MdOutlineShoppingCart size={20} />
                 <small>Cart</small>
               </Link>
             </li>
             <li>
               <Link href="/profile">
-                <FaRegUser size={25} />
+                <FaRegUser size={20} />
                 <small>Account</small>
               </Link>
             </li>
