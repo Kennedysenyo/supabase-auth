@@ -3,13 +3,12 @@
 import filters from "@/utils/category-filter";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
-
-import { IoMenu } from "react-icons/io5";
-import { useOpenNav } from "@/hooks/useOpenNav";
+import { TbHomeCheck } from "react-icons/tb";
+import { RiMenuSearchLine } from "react-icons/ri";
+import { MdOutlineShoppingCart } from "react-icons/md";
+import { FaRegUser } from "react-icons/fa";
 
 export const Navbar = () => {
-  const { toggleNav } = useOpenNav();
-
   const filterNavElements = filters.map((filter) => (
     <li key={filter.id}>
       <Link href={filter.url}>{filter.name}</Link>
@@ -20,19 +19,42 @@ export const Navbar = () => {
   return (
     <div>
       <div className={styles.container}>
-        <div className={styles.mobileButtonDiv}>
-          <button onClick={toggleNav}>
-            <IoMenu size={25} />
-          </button>
-        </div>
-
-        <nav>
+        <nav className={styles.desktop}>
           <ul>
             {/* TODO: Cleanup code later */}
             {/* <li>
               <Link href="/">Home</Link>
             </li> */}
             {filterNavElements}
+          </ul>
+        </nav>
+
+        <nav className={styles.mobile}>
+          <ul>
+            <li>
+              <Link href="/">
+                <TbHomeCheck size={25} />
+                <small>Home</small>
+              </Link>
+            </li>
+            <li>
+              <Link href="/categories">
+                <RiMenuSearchLine size={25} />
+                <small>Categories</small>
+              </Link>
+            </li>
+            <li>
+              <Link href="/cart">
+                <MdOutlineShoppingCart size={25} />
+                <small>Cart</small>
+              </Link>
+            </li>
+            <li>
+              <Link href="/profile">
+                <FaRegUser size={25} />
+                <small>Account</small>
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
