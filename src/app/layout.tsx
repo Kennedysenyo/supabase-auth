@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  preload: false,
+  preload: true,
 });
 
 export default function RootLayout({
