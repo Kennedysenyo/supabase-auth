@@ -37,24 +37,51 @@
   flex-direction: column;
   justify-content: center;
   align-items: end;
-  gap: 2em;
+  gap: 1.5em;
 }
 
 .grid > a > small {
   margin-top: 0.4rem;
   font-size: var(--fs-sm);
+  color: var(--text-primary);
 }
 
 .grid > a > h4 {
   font-size: var(--fs-lg);
+  color: var(--text-primary);
 }
 
 .grid > a > p {
   font-size: var(--fs-base);
 }
 
+.actionsDiv button {
+  padding: 0.8em 1em;
+  background-color: var(--primary);
+  margin-right: 1.5em;
+  border-radius: 7px;
+  color: var(--background);
+  cursor: pointer;
+  transition: all 0.3s ease-out;
+  visibility: hidden;
+  font-size: var(--fs-sm);
+}
+
+.grid > a:hover button:hover {
+  background-color: var(--secondary);
+  color: var(--foreground);
+}
+
+.grid > a:hover button {
+  visibility: visible;
+}
+
 @media screen and (min-width: 482px) {
   .grid {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .actionsDiv button {
+    font-size: var(--fs-base);
   }
 }

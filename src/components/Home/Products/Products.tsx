@@ -17,7 +17,117 @@ export const Products = () => {
               </div>
               <div className={styles.actionsDiv}>
                 <button>
-                  <IoSearchOutline size={19} />
+                  <IoSearchOutline size={22} />
+                </button>
+                <button>
+                  <PiShoppingCartThin size={22} />
+                </button>
+                <button>
+                  <CiHeart size={22} />
+                </button>
+              </div>
+            </div>
+
+            <small>Men/Women</small>
+            <h4>Modern Smart Shoes</h4>
+            <p>Ghc240.00</p>
+          </Link>
+          <Link href={`products/${""}`}>
+            <div>
+              <div className={styles.imgDiv}>
+                <img src="/img/product2.webp" alt={"Product1"} />
+              </div>
+              <div className={styles.actionsDiv}>
+                <button>
+                  <IoSearchOutline size={22} />
+                </button>
+                <button>
+                  <PiShoppingCartThin size={22} />
+                </button>
+                <button>
+                  <CiHeart size={22} />
+                </button>
+              </div>
+            </div>
+
+            <small>Men/Women</small>
+            <h4>Modern Smart Shoes</h4>
+            <p>Ghc240.00</p>
+          </Link>
+          <Link href={`products/${""}`}>
+            <div>
+              <div className={styles.imgDiv}>
+                <img src="/img/product3.jpg" alt={"Product1"} />
+              </div>
+              <div className={styles.actionsDiv}>
+                <button>
+                  <IoSearchOutline size={22} />
+                </button>
+                <button>
+                  <PiShoppingCartThin size={22} />
+                </button>
+                <button>
+                  <CiHeart size={22} />
+                </button>
+              </div>
+            </div>
+
+            <small>Men/Women</small>
+            <h4>Modern Smart Shoes</h4>
+            <p>Ghc240.00</p>
+          </Link>
+          <Link href={`products/${""}`}>
+            <div>
+              <div className={styles.imgDiv}>
+                <img src="/img/product3.jpg" alt={"Product1"} />
+              </div>
+              <div className={styles.actionsDiv}>
+                <button>
+                  <IoSearchOutline size={22} />
+                </button>
+                <button>
+                  <PiShoppingCartThin size={22} />
+                </button>
+                <button>
+                  <CiHeart size={22} />
+                </button>
+              </div>
+            </div>
+
+            <small>Men/Women</small>
+            <h4>Modern Smart Shoes</h4>
+            <p>Ghc240.00</p>
+          </Link>
+          <Link href={`products/${""}`}>
+            <div>
+              <div className={styles.imgDiv}>
+                <img src="/img/product3.jpg" alt={"Product1"} />
+              </div>
+              <div className={styles.actionsDiv}>
+                <button>
+                  <IoSearchOutline size={22} />
+                </button>
+                <button>
+                  <PiShoppingCartThin size={22} />
+                </button>
+                <button>
+                  <CiHeart size={22} />
+                </button>
+              </div>
+            </div>
+
+            <small>Men/Women</small>
+            <h4>Modern Smart Shoes</h4>
+            <p>Ghc240.00</p>
+          </Link>
+          <Link href={`products/${""}`}>
+            <div>
+              <div className={styles.imgDiv}>
+                <img src="/img/product3.jpg" alt={"Product1"} />
+              </div>
+              <div className={styles.actionsDiv}>
+                <button>
+                  <IoSearchOutline size={22} />
                 </button>
                 <button>
                   <PiShoppingCartThin size={22} />
