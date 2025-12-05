@@ -56,8 +56,9 @@
   aspect-ratio: 2/1.4;
 }
 
-.container > a > div > div > h3 {
+.container > a > div > div > p {
   color: var(--white);
+  font-size: var(--fs-lg);
 }
 
 @media screen and (min-width: 482px) {

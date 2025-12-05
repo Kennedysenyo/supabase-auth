@@ -12,7 +12,7 @@ export const CategorySection = () => {
 
           <div className={styles.overlay}>
             <div>
-              <h3>Sports Shoes</h3>
+              <p>Sports Shoes</p>
             </div>
           </div>
         </Link>
@@ -24,7 +24,7 @@ export const CategorySection = () => {
 
           <div className={styles.overlay}>
             <div>
-              <h3>New Arrival</h3>
+              <p>New Arrival</p>
             </div>
           </div>
         </Link>
@@ -36,7 +36,7 @@ export const CategorySection = () => {
 
           <div className={styles.overlay}>
             <div>
-              <h3>New Sneakers</h3>
+              <p>New Sneakers</p>
             </div>
           </div>
         </Link>
