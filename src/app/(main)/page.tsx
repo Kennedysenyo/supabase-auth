@@ -9,7 +9,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      {/* {!user ? <Link href="/login">Login</Link> : <LogoutBtn />} */}
+      {!user ? <Link href="/login">Login</Link> : <LogoutBtn />}
     </>
   );
 }

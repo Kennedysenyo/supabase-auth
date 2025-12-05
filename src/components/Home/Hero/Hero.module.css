@@ -49,6 +49,7 @@
 
 .container > div > div a:hover {
   background-color: var(--secondary);
+  color: var(--foreground);
 }
 
 @media screen and (min-width: 768px) {
@@ -72,6 +73,6 @@
     font-size: var(--fs-4xl);
   }
   .container > div > div {
-    transform: translateY(-10%);
+    /* transform: translateY(-10%); */
   }
 }

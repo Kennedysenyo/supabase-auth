@@ -6,7 +6,6 @@ import { SlEnvolopeLetter } from "react-icons/sl";
 import { CiHeart, CiUser } from "react-icons/ci";
 
 import { User } from "@supabase/supabase-js";
-import { useIsMobile } from "@/hooks/useIsMobile";
 import Link from "next/link";
 import { IoSearchOutline } from "react-icons/io5";
 import { PiShoppingCartThin } from "react-icons/pi";
@@ -15,7 +14,6 @@ type Props = {
   user: User | null;
 };
 export const Header = ({ user }: Props) => {
-  const { isMobile } = useIsMobile();
   return (
     <header className={styles.header}>
       {/* Top Nav */}
@@ -27,19 +25,14 @@ export const Header = ({ user }: Props) => {
 
           <div>
             <div>
-              <BsTelephone size={16} className={styles.icon} /> +233-545-744-331
+              <BsTelephone size={16} className={styles.icon} />{" "}
+              <small>+233-545-744-331</small>
             </div>
-
-            {!isMobile && (
-              <>
-                |
-                <div>
-                  <SlEnvolopeLetter size={15} className={styles.icon} />
-                  contact@kencding.dev
-                </div>
-              </>
-            )}
-
+            |
+            <div>
+              <SlEnvolopeLetter size={15} className={styles.icon} />
+              contact@kencding.dev
+            </div>
             {user && (
               <>
                 |

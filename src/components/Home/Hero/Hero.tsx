@@ -2,6 +2,7 @@ import Link from "next/link";
 import styles from "./Hero.module.css";
 
 export const Hero = () => {
+  // TODO: Make hero a carousel
   return (
     <section>
       <div className={styles.container}>
