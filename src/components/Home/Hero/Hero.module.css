@@ -22,10 +22,11 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1em;
+  gap: 0.3em;
   width: 100%;
   max-width: var(--w-container);
   margin: 0 auto;
+  line-height: 1.2;
 }
 
 .container > div > div p,
@@ -34,14 +35,18 @@
   text-shadow: 3px 0px 9px rgba(66, 68, 90, 1);
 }
 
+.container > div > div p {
+  font-size: var(--fs-sm);
+}
+
 .container > div > div h1 {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
 }
 
 .container > div > div a {
   color: var(--background);
-  font-size: var(--fs-base);
-  padding: 0.4em 1.5em;
+  font-size: var(--fs-sm);
+  padding: 0.3em 1.5em;
   background-color: var(--primary);
   border-radius: 10px;
   transition: all 0.2s ease;
@@ -52,13 +57,28 @@
   color: var(--foreground);
 }
 
+@media screen and (min-width: 482px) {
+  .container > div > div {
+    line-height: 1.4;
+  }
+}
+
 @media screen and (min-width: 768px) {
   .container > div > div h1 {
     font-size: var(--fs-2xl);
   }
 
+  .container > div > div p {
+    font-size: var(--fs-base);
+  }
+
   .container > div > div a {
     padding: 0.5em 2em;
+    font-size: var(--fs-base);
+  }
+
+  .container > div > div {
+    line-height: 1.6;
   }
 }
 
@@ -71,8 +91,5 @@
 @media screen and (min-width: 1200px) {
   .container > div > div h1 {
     font-size: var(--fs-4xl);
-  }
-  .container > div > div {
-    /* transform: translateY(-10%); */
   }
 }

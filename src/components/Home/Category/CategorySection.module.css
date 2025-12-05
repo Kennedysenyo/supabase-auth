@@ -1,0 +1,67 @@
+.container {
+  max-width: var(--w-container);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.container > a {
+  position: relative;
+  overflow: hidden;
+  height: auto;
+}
+.container > a .imgDiv {
+  transition: all 0.3s ease-in-out;
+  aspect-ratio: 2/1.5;
+}
+
+.container > a:nth-of-type(1) .imgDiv {
+  background-image: url("/img/sport-shoes.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.container > a:nth-of-type(2) .imgDiv {
+  background-image: url("/img/new-arrival.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.container > a:nth-of-type(3) .imgDiv {
+  background-image: url("/img/new-sneakers.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.container > a:hover > .imgDiv {
+  transform: scale(1.07);
+}
+
+.container > a > .overlay {
+  background-color: var(--overlay-transparent);
+  padding: 1.5rem;
+  position: absolute;
+  inset: 0;
+}
+
+.container > a > .overlay > div {
+  border: 0.6px solid var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 2/1.4;
+}
+
+.container > a > div > div > h3 {
+  color: var(--white);
+}
+
+@media screen and (min-width: 482px) {
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
