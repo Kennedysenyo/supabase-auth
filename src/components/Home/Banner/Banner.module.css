@@ -1,0 +1,178 @@
+.section {
+  max-width: var(--w-container-lg);
+  margin: 0 auto;
+  background-color: yellow;
+  overflow: hidden;
+}
+.container {
+  margin: 0 auto;
+  aspect-ratio: 2/0.8;
+}
+
+.container > div {
+  overflow: hidden;
+  display: flex;
+  background-color: var(--mute);
+  position: relative;
+}
+
+.imgDiv {
+  visibility: hidden;
+  margin-left: auto;
+  overflow: hidden;
+  width: 50%;
+  position: relative;
+}
+
+.imgDiv span {
+  position: absolute;
+  top: 50%;
+  left: -1%;
+  font-size: var(--fs-xl);
+  letter-spacing: 15px;
+  font-weight: 900;
+
+  transform: rotate(-56deg) translate(25%, -56%);
+
+  -webkit-text-stroke: 1px var(--secondary);
+  color: var(--mute);
+}
+
+.imgDiv > img {
+  clip-path: polygon(45% 0, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.textDiv {
+  flex: 1 1 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.textDiv > div {
+  margin: 0 auto;
+  max-width: var(--w-container);
+  height: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 1.5rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.textDiv > div h2 {
+  font-size: var(--fs-md);
+}
+
+.textDiv > div h2 .break {
+  display: none;
+}
+.textDiv > div p {
+  font-size: var(--fs-sm);
+}
+
+.textDiv > div a {
+  align-self: center;
+  padding: 0.5em 1.7em;
+  background-color: var(--primary);
+  font-size: var(--fs-sm);
+  color: var(--background);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.textDiv > div a:hover {
+  color: var(--foreground);
+  background-color: var(--secondary);
+}
+
+@media screen and (min-width: 482px) {
+  .textDiv > div {
+    gap: 0.8em;
+  }
+  .textDiv > div h2 {
+    font-size: var(--fs-lg);
+  }
+
+  .textDiv > div p {
+    font-size: var(--fs-base);
+  }
+  .textDiv > div a {
+    font-size: var(--fs-base);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  /* .container {
+    height: 
+  } */
+  .imgDiv {
+    visibility: visible;
+  }
+
+  .imgDiv span {
+    font-size: var(--fs-3xl);
+    left: 1%;
+  }
+  .textDiv > div {
+    text-align: left;
+    gap: 1em;
+    line-height: 1.4;
+  }
+
+  .textDiv > div h2 {
+    font-size: var(--fs-2xl);
+  }
+
+  .textDiv > div h2 .break {
+    display: block;
+  }
+
+  .textDiv > div a {
+    align-self: flex-start;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .imgDiv span {
+    font-size: var(--fs-4xl);
+    left: 2%;
+  }
+
+  .textDiv > div h2 {
+    font-size: var(--fs-3xl);
+  }
+}
+
+@media screen and (min-width: 1100px) {
+  .imgDiv span {
+    left: 3%;
+  }
+}
+
+@media screen and (min-width: 1165px) {
+  .imgDiv span {
+    left: 4%;
+  }
+}
+
+@media screen and (min-width: 1220px) {
+  .imgDiv span {
+    left: 5%;
+  }
+}
+
+@media screen and (min-width: 1290px) {
+  .imgDiv span {
+    left: 6%;
+  }
+}
+
+@media screen and (min-width: 1366px) {
+  .imgDiv span {
+    left: 7%;
+  }
+}

@@ -1,4 +1,4 @@
-export default [
+export const filters = [
   { id: 1, name: "Home", url: "/" },
   { id: 2, name: "New Arrivals", url: "/products?new=true" },
   { id: 3, name: "Exclusives", url: "/products?exclusives=true" },

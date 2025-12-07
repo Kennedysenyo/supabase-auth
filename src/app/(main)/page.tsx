@@ -1,3 +1,4 @@
+import { Banner } from "@/components/Home/Banner/Banner";
 import { CategorySection } from "@/components/Home/Category/CategorySection";
 import { Hero } from "@/components/Home/Hero/Hero";
 import { Products } from "@/components/Home/Products/Products";
@@ -13,6 +14,7 @@ export default async function Home() {
       <Hero />
       <CategorySection />
       <Products />
+      <Banner />
       {!user ? <Link href="/login">Login</Link> : <LogoutBtn />}
     </>
   );

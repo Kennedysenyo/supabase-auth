@@ -1,6 +1,6 @@
 "use client";
 
-import filters from "@/utils/category-filter";
+import { filters } from "@/utils/data";
 import Link from "next/link";
 import styles from "./Navbar.module.css";
 import { TbHomeCheck } from "react-icons/tb";

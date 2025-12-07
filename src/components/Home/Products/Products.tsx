@@ -4,6 +4,18 @@ import { IoSearchOutline } from "react-icons/io5";
 import { CiHeart } from "react-icons/ci";
 import { PiShoppingCartThin } from "react-icons/pi";
 
+// export interface ProductsType {
+//   name: string,
+//   imgUrl: string,
+//   category: string[],
+//   price: string
+
+// }
+
+// type Props {
+//   products: 
+// }
+
 export const Products = () => {
   return (
     <section>
