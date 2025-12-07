@@ -1,15 +1,12 @@
 import { ProductsList } from "@/components/utility/ProductsList/ProductsList";
-import styles from "./Products.module.css";
+import styles from "./TopPicks.module.css";
 import { products } from "@/utils/data";
 
-type Prop = {
-  title: string;
-};
-export const Products = ({ title }: Prop) => {
+export const TopPicks = () => {
   return (
     <section>
       <div className={styles.container}>
-        <h2>{title}</h2>
+        <h2>Top Picks on Sale</h2>
         <ProductsList products={products} />
       </div>
     </section>
