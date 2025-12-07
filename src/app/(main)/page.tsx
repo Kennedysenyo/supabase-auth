@@ -1,6 +1,7 @@
 import { Banner } from "@/components/Home/Banner/Banner";
 import { CategorySection } from "@/components/Home/Category/CategorySection";
 import { Hero } from "@/components/Home/Hero/Hero";
+import { Preview } from "@/components/Home/Preview/Preview";
 import { Products } from "@/components/Home/Products/Products";
 import { LogoutBtn } from "@/components/utility/LogoutBtn/LogoutBtn";
 import { getUser } from "@/lib/supabase/server";
@@ -15,6 +16,7 @@ export default async function Home() {
       <CategorySection />
       <Products />
       <Banner />
+      <Preview />
       {!user ? <Link href="/login">Login</Link> : <LogoutBtn />}
     </>
   );

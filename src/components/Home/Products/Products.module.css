@@ -41,7 +41,7 @@
 }
 
 .grid > a > small {
-  margin-top: 0.4rem;
+  margin: 0.4rem 0 -6px;
   font-size: var(--fs-sm);
   color: var(--text-primary);
 }
@@ -49,6 +49,7 @@
 .grid > a > h4 {
   font-size: var(--fs-lg);
   color: var(--text-primary);
+  font-weight: 500;
 }
 
 .grid > a > p {
