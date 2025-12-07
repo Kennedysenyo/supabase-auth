@@ -1,12 +1,11 @@
 .section {
   max-width: var(--w-container-lg);
   margin: 0 auto;
-  background-color: yellow;
   overflow: hidden;
 }
 .container {
   margin: 0 auto;
-  aspect-ratio: 2/0.4;
+  aspect-ratio: 2/0.5;
 }
 
 .container > div {
@@ -106,9 +105,6 @@
 }
 
 @media screen and (min-width: 768px) {
-  /* .container {
-    height: 
-  } */
   .imgDiv {
     visibility: visible;
   }
