@@ -14,9 +14,10 @@ export default async function Home() {
     <>
       <Hero />
       <CategorySection />
-      <Products />
+      <Products title={"Top Picks on Sale"} />
       <Banner />
       <Preview />
+      <Products title={"Best Seller"} />
       {!user ? <Link href="/login">Login</Link> : <LogoutBtn />}
     </>
   );
