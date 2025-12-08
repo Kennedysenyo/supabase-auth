@@ -1,0 +1,32 @@
+.section {
+  max-width: var(--w-container-lg);
+  margin: 0 auto 6rem;
+  background-color: var(--mute);
+}
+
+.container {
+  max-width: var(--w-container);
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.container > div {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.container span {
+  flex: 1 0 auto;
+  font-size: var(--fs-sm);
+}
+
+@media screen and (min-width: 768px) {
+  .container span {
+    font-size: var(--fs-base);
+  }
+}
