@@ -5,20 +5,29 @@ export const Brands = () => {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <Link href="/products?addidas=true">
-          <div>
-            <h3>Addidas</h3>
+        <Link href="/products?nike=true">
+          <div className={styles.imgDiv}>
+            <img src="/img/adidas.jpg" alt="" />
+          </div>
+          <div className={styles.textDiv}>
+            <h3>Adidas</h3>
             <small>From ₵200.00</small>
           </div>
         </Link>
         <Link href="/products?nike=true">
-          <div>
+          <div className={styles.imgDiv}>
+            <img src="/img/nike2.jpeg" alt="" />
+          </div>
+          <div className={styles.textDiv}>
             <h3>Nike</h3>
             <small>From ₵200.00</small>
           </div>
         </Link>
-        <Link href="/products?puma=true">
-          <div>
+        <Link href="/products?nike=true">
+          <div className={styles.imgDiv}>
+            <img src="/img/puma.avif" alt="" />
+          </div>
+          <div className={styles.textDiv}>
             <h3>Puma</h3>
             <small>From ₵200.00</small>
           </div>
