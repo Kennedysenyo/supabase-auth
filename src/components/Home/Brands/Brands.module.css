@@ -1,0 +1,30 @@
+/* .section {
+  margin: 5rem auto;
+
+} */
+.container {
+  margin: 0 auto;
+  max-width: var(--w-container);
+  padding: 5rem 1.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.container > a {
+  aspect-ratio: 2/1.5;
+  position: relative;
+}
+
+.container > a:not(:nth-of-type(2)) {
+  border-radius: 10px;
+}
+
+.container > a > div {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}

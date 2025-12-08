@@ -1,6 +1,6 @@
 .section {
   max-width: var(--w-container-lg);
-  margin: 0 auto 6rem;
+  margin: 0 auto;
   background-color: var(--mute);
 }
 
