@@ -1,3 +1,4 @@
+import { FaQuoteRight } from "react-icons/fa";
 import styles from "./Testimonials.module.css";
 
 export const Testimonials = () => {
@@ -7,6 +8,7 @@ export const Testimonials = () => {
         <h2>What Our Clients Say About Us</h2>
         <div>
           <div>
+            <FaQuoteRight className={styles.icon} />
             <p>
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Amet
               aliquid eos repellendus. Provident unde dolores iste assumenda in
@@ -19,6 +21,7 @@ export const Testimonials = () => {
             </div>
           </div>
           <div>
+            <FaQuoteRight className={styles.icon} />
             <p>
               Lorem ipsum dolor sit amet consectetur, adipisicing elit. Amet
               aliquid eos repellendus. Provident unde dolores iste assumenda in

@@ -20,15 +20,22 @@
   background-color: var(--mute);
   border-radius: 10px;
   aspect-ratio: 2/1;
-  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.container > div > div > div {
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
+.container .icon {
+  font-size: var(--fs-3xl);
+  color: var(--secondary);
+  display: block;
+  width: auto;
+  margin-right: auto;
+  opacity: 0.5;
 }
 
 .container > div > div > div p {
   font-size: var(--fs-sm);
+  font-weight: 500;
 }
