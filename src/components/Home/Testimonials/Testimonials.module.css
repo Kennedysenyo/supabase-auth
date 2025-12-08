@@ -1,0 +1,34 @@
+.section {
+  padding-bottom: 5rem;
+}
+
+.container > h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.container > div {
+  max-width: var(--w-container-sm);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2em;
+}
+
+.container > div > div {
+  padding: 1rem;
+  background-color: var(--mute);
+  border-radius: 10px;
+  aspect-ratio: 2/1;
+  position: relative;
+}
+
+.container > div > div > div {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.container > div > div > div p {
+  font-size: var(--fs-sm);
+}

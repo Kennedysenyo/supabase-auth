@@ -10,6 +10,7 @@ import { LogoutBtn } from "@/components/utility/LogoutBtn/LogoutBtn";
 import { getUser } from "@/lib/supabase/server";
 
 import Link from "next/link";
+import { Testimonials } from "@/components/Home/Testimonials/Testimonials";
 
 export default async function Home() {
   const user = await getUser();
@@ -23,6 +24,7 @@ export default async function Home() {
       <BestSeller />
       <Provisions />
       <Brands />
+      <Testimonials />
       {!user ? <Link href="/login">Login</Link> : <LogoutBtn />}
     </>
   );
