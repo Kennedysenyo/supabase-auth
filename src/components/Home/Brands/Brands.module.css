@@ -41,7 +41,7 @@
   inset: 0;
   background-color: var(--overlay-transparent);
   text-align: center;
-  z-index: 40;
+  z-index: 5;
   padding: 2rem;
   color: var(--background);
   text-shadow: 3px 0px 9px rgba(66, 68, 90, 1);

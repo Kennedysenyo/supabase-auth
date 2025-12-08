@@ -63,6 +63,7 @@
   font-size: var(--fs-sm);
   margin: 0 0 3rem;
 }
+
 @media screen and (min-width: 768px) {
   .footer {
     display: block;
