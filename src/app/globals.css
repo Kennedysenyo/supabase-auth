@@ -11,7 +11,7 @@
   --black: #000;
   --destructive: #f32727;
   --success: #36b836;
-  --accent: #c5b6a0;
+  --accent: #272727;
   --overlay-transparent: #00000069;
 
   --fs-sm: clamp(0.675rem, 0.6rem + 0.2vw, 0.8rem);
@@ -41,7 +41,7 @@
   --black: #000;
   --destructive: #eb3535;
   --success: #1b661b;
-  --accent: #635848;
+  --accent: #949292;
 }
 
 *,
