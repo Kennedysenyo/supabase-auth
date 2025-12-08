@@ -8,6 +8,7 @@
 }
 
 .container {
+  position: relative;
   max-width: var(--w-container);
   margin: 0 auto;
   padding: 2rem 1.5rem;
@@ -43,6 +44,18 @@
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+}
+.container > .grid > div:nth-of-type(2) ul li a {
+  transition: all 0.3s ease;
+}
+
+.container > .grid > div:nth-of-type(2) ul li:hover a {
+  color: var(--secondary);
+  text-decoration: underline;
+}
+
+.container hr {
+  color: var(--background);
 }
 
 .container > p {
