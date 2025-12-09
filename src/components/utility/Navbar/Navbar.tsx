@@ -7,11 +7,26 @@ import { TbHomeCheck } from "react-icons/tb";
 import { RiMenuSearchLine } from "react-icons/ri";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import { FaRegUser } from "react-icons/fa";
+import { usePathname, useSearchParams } from "next/navigation";
 
 export const Navbar = () => {
+  const pathname = usePathname();
+  const query = useSearchParams();
+  const category = query.get("category") || "";
+
   const filterNavElements = filters.map((filter) => (
     <li key={filter.id}>
-      <Link href={filter.url}>{filter.name}</Link>
+      <Link
+        href={filter.url}
+        className={
+          pathname === filter.url ||
+          `${pathname}?category=${category}` === filter.url
+            ? styles.active
+            : ""
+        }
+      >
+        {filter.name}
+      </Link>
     </li>
   ));
 
@@ -32,27 +47,46 @@ export const Navbar = () => {
         <nav className={styles.mobile}>
           <ul>
             <li>
-              <Link href="/">
+              <Link href="/" className={pathname === "/" ? styles.active : ""}>
                 <TbHomeCheck size={20} />
-                <small>Home</small>
+                <small className={pathname === "/" ? styles.active : ""}>
+                  Home
+                </small>
               </Link>
             </li>
             <li>
-              <Link href="/categories">
+              <Link
+                href="/categories"
+                className={pathname === "/categories" ? styles.active : ""}
+              >
                 <RiMenuSearchLine size={20} />
-                <small>Categories</small>
+                <small
+                  className={pathname === "/categories" ? styles.active : ""}
+                >
+                  Categories
+                </small>
               </Link>
             </li>
             <li>
-              <Link href="/cart">
+              <Link
+                href="/cart"
+                className={pathname === "/cart" ? styles.active : ""}
+              >
                 <MdOutlineShoppingCart size={20} />
-                <small>Cart</small>
+                <small className={pathname === "/cart" ? styles.active : ""}>
+                  Cart
+                </small>
               </Link>
             </li>
             <li>
-              <Link href="/profile">
+              <Link
+                href="/profile"
+                className={pathname === "/profile" ? styles.active : ""}
+              >
                 <FaRegUser size={20} />
-                <small>Account</small>
+                <small className={pathname === "/profile" ? styles.active : ""}>
+                  Account
+                </small>
               </Link>
             </li>
           </ul>

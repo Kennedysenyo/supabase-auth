@@ -1,12 +1,12 @@
 export const filters = [
   { id: 1, name: "Home", url: "/" },
-  { id: 2, name: "New Arrivals", url: "/products?new=true" },
-  { id: 3, name: "Exclusives", url: "/products?exclusives=true" },
-  { id: 4, name: "Men", url: "/products?men=true" },
-  { id: 5, name: "Woman", url: "/products?woman=true" },
-  { id: 6, name: "Kids", url: "/products?kids=true" },
-  { id: 7, name: "Brands", url: "/products?brands=true" },
-  { id: 8, name: "Coming Soon", url: "/products?incoming=true" },
+  { id: 2, name: "New Arrivals", url: "/products?category=new" },
+  { id: 3, name: "Exclusives", url: "/products?category=exclusives" },
+  { id: 4, name: "Men", url: "/products?category=men" },
+  { id: 5, name: "Woman", url: "/products?category=woman" },
+  { id: 6, name: "Kids", url: "/products?category=kids" },
+  { id: 7, name: "Brands", url: "/products?category=brands" },
+  { id: 8, name: "Coming Soon", url: "/products?category=incoming" },
 ];
 
 export const products = [
