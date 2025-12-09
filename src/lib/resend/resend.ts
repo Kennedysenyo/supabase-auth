@@ -1,3 +1,6 @@
 import { Resend } from "resend";
-
-export const resend = new Resend(process.env.RESEND_API);
+const resendAPIKey = process.env.RESEND_API_KEY;
+if (!resendAPIKey) {
+  throw new Error("Provide RESEND_API_KEY environment variable!");
+}
+export const resend = new Resend(resendAPIKey);
