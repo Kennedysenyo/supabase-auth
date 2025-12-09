@@ -5,7 +5,7 @@ export const CategorySection = () => {
   return (
     <section>
       <div className={styles.container}>
-        <Link href="/products?sports=true">
+        <Link href="/products?category=sports">
           <div className={styles.imgDiv}>
             {/* <img src="/img/sport-shoes.jpg" alt="Sport shoes" /> */}
           </div>
@@ -17,7 +17,7 @@ export const CategorySection = () => {
           </div>
         </Link>
 
-        <Link href="/products?incoming=true">
+        <Link href="/products?category=incoming">
           <div className={styles.imgDiv}>
             {/* <img src="/img/new-arrival.jpg" alt="New Arrival" /> */}
           </div>
@@ -29,7 +29,7 @@ export const CategorySection = () => {
           </div>
         </Link>
 
-        <Link href="products?new=true">
+        <Link href="products?category=new">
           <div className={styles.imgDiv}>
             {/* <img src="/img/new-sneakers.jpg" alt="New Sneakers" /> */}
           </div>
