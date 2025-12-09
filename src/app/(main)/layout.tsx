@@ -6,7 +6,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <MainHeader />
-      <div style={{ height: "100%", width: "100%" }}>{children}</div>
+      <div style={{ flex: "1 1 0" }}>{children}</div>
       <Footer />
     </>
   );

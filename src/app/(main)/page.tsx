@@ -25,7 +25,7 @@ export default async function Home() {
       <Provisions />
       <Brands />
       <Testimonials />
-      {/* {!user ? <Link href="/login">Login</Link> : <LogoutBtn />} */}
+      {!user ? <Link href="/login">Login</Link> : <LogoutBtn />}
     </>
   );
 }
