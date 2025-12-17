@@ -5,8 +5,13 @@
   border-radius: 10px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   transition: all 0.3s ease;
+}
+
+.link span {
+  display: none;
 }
 
 .link:hover {
@@ -20,6 +25,20 @@
 }
 
 .link .icon {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-xl);
   width: auto;
+}
+
+@media screen and (min-width: 768px) {
+  .link {
+    justify-content: start;
+  }
+
+  .link span {
+    display: block;
+  }
+
+  .link .icon {
+    font-size: var(--fs-lg);
+  }
 }

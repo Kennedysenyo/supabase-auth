@@ -11,19 +11,19 @@ import { TbUsersGroup } from "react-icons/tb";
 
 export const Sidebar = () => {
   return (
-    <div>
-      <div className={styles.desktop}>
-        <Link className={styles.logoLink} href="/dashboard">
-          <div className={styles.imgDiv}>
-            <Image
-              src="/img/logos/logo-small.png"
-              alt="gymp purpose logo"
-              fill
-              objectFit="cover"
-            />
-          </div>
-          <h1>GYM Purpose</h1>
-        </Link>
+    <div className={styles.bar}>
+      <Link className={styles.logoLink} href="/dashboard">
+        <div className={styles.imgDiv}>
+          <Image
+            src="/img/logos/logo-small.png"
+            alt="gymp purpose logo"
+            fill
+            objectFit="cover"
+          />
+        </div>
+        <h1>GYM Purpose</h1>
+      </Link>
+      <nav>
         <SidebarLink icon={BiHome} label="Home" target="/dashboard" />
         <SidebarLink
           icon={FiPackage}
@@ -40,8 +40,9 @@ export const Sidebar = () => {
           label="Customers"
           target="/dashboard/customers"
         />
-        <div></div>
-      </div>
+      </nav>
+
+      <div></div>
     </div>
   );
 };
