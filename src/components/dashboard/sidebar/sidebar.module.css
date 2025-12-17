@@ -1,0 +1,33 @@
+.desktop {
+  width: 300px;
+  height: 100%;
+  /* border: 1px solid green; */
+}
+
+.desktop .logoLink {
+  width: 100%;
+  height: 200px;
+  background-color: var(--primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 1rem;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.logoLink .imgDiv {
+  width: 100px;
+  height: 100px;
+  position: relative;
+  object-fit: cover;
+}
+
+.imgDiv img {
+  filter: brightness(0) invert(1) brightness(100);
+}
+
+.logoLink h1 {
+  font-size: var(--fs-lg);
+}
