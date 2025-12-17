@@ -1,4 +1,5 @@
 import { Sidebar } from "@/components/dashboard/sidebar/sidebar";
+import { ChangeThemeBtn } from "@/components/utility/ChangeThemeBtn/ChangeThemeBtn";
 import { ReactNode } from "react";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
@@ -8,6 +9,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     >
       <Sidebar />
       <div style={{ flex: "1" }}>{children}</div>
+      <ChangeThemeBtn />
     </div>
   );
 }

@@ -1,0 +1,25 @@
+.link {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--mute);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.link:hover {
+  background-color: var(--secondary);
+  color: var(--background);
+}
+
+.link.active {
+  background-color: var(--secondary);
+  color: var(--background);
+}
+
+.link .icon {
+  font-size: var(--fs-lg);
+  width: auto;
+}
