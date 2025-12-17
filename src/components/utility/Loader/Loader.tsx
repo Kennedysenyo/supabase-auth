@@ -8,7 +8,7 @@ type Props = {
 export const Loader = ({ size, varient }: Props) => {
   return (
     <LuLoaderCircle
-      size={size}
+      style={{ fontSize: `${size}px` }}
       className={`${styles.loader} ${varient ? styles.varient : ""}`}
     />
   );

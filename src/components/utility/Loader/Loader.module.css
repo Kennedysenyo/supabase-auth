@@ -1,7 +1,8 @@
 .loader {
-  color: var(--background);
+  color: var(--text-primary);
   font-size: inherit;
   animation: spin 0.7s linear infinite;
+  display: block;
 }
 
 .loader.varient {

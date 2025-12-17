@@ -8,6 +8,7 @@ import { BiHome } from "react-icons/bi";
 import { FiPackage } from "react-icons/fi";
 import { AiOutlineProduct } from "react-icons/ai";
 import { TbUsersGroup } from "react-icons/tb";
+import { LogoutBtn } from "@/components/utility/LogoutBtn/LogoutBtn";
 
 export const Sidebar = () => {
   return (
@@ -25,24 +26,35 @@ export const Sidebar = () => {
       </Link>
       <nav>
         <SidebarLink icon={BiHome} label="Home" target="/dashboard" />
-        <SidebarLink
-          icon={FiPackage}
-          label="Orders"
-          target="/dashboard/orders"
-        />
+
         <SidebarLink
           icon={AiOutlineProduct}
           label="Products"
           target="/dashboard/products"
         />
+
+        <SidebarLink
+          icon={FiPackage}
+          label="Orders"
+          target="/dashboard/orders"
+        />
+
         <SidebarLink
           icon={TbUsersGroup}
           label="Customers"
           target="/dashboard/customers"
         />
+
+        <div>
+          <LogoutBtn usage="dashboard" />
+        </div>
       </nav>
 
       <div></div>
+
+      <span>
+        <LogoutBtn usage="dashboard" />
+      </span>
     </div>
   );
 };
