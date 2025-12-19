@@ -1,6 +1,7 @@
 import { error } from "console";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const migrationDir = path.join(process.cwd(), "db", "migrations");
 
@@ -11,8 +12,10 @@ const runMigrations = async () => {
     .sort();
 
   for (const file of files) {
-    const migration = await import(path.join(migrationDir, file));
-    console.log(`Running migrations: ${file}`);
+    const fullPath = path.join(migrationDir, file);
+    const fileUrl = pathToFileURL(fullPath).href;
+    console.log(`Running migration: ${file}`);
+    const migration = await import(fileUrl);
     await migration.up();
   }
 

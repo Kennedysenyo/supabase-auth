@@ -1,4 +1,4 @@
-import { sql } from "../db";
+import { sql } from "../db.ts";
 
 export const up = async () => {
   await sql`
@@ -11,7 +11,7 @@ export const up = async () => {
     `;
 
   await sql`
-    DROP TRIGGERS IF EXISTS profiles_update_at ON profiles;
+    DROP TRIGGER IF EXISTS profiles_update_at ON profiles;
   `;
 
   await sql`
