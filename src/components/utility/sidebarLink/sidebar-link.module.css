@@ -1,6 +1,6 @@
 .link {
   width: 100%;
-  padding: 1rem;
+  padding: 0.6rem;
   background-color: var(--mute);
   border-radius: 10px;
   display: flex;
@@ -25,8 +25,17 @@
 }
 
 .link .icon {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
   width: auto;
+}
+
+@media screen and (min-width: 482px) {
+  .link {
+    padding: 1rem;
+  }
+  .link .icon {
+    font-size: var(--fs-xl);
+  }
 }
 
 @media screen and (min-width: 768px) {

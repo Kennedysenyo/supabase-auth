@@ -12,7 +12,7 @@
 .bar nav > div {
   display: block;
   height: inherit;
-  min-width: 60px;
+  min-width: 50px;
 }
 
 .bar > div {
