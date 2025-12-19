@@ -11,7 +11,7 @@ export const up = async () => {
     `;
 
   await sql`
-    DROP TRIGGER IF EXISTS profiles_update_at ON profiles;
+    DROP TRIGGER IF EXISTS profiles_updated_at ON profiles;
   `;
 
   await sql`
